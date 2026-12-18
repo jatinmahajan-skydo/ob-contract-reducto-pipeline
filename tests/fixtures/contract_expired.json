@@ -1,0 +1,48 @@
+{
+ "_synthetic": true,
+ "_note": "expired",
+ "values": {
+  "document_type": "services_agreement",
+  "relationship_as_stated": "independent contractor",
+  "exporter_name": "PRIYA MAHESH KULKARNI",
+  "exporter_address": "Plot No 13, Near Chamat Super Market, TB Toli, Gondia, Maharashtra 441601",
+  "overseas_buyer_name": "Acme Labs LLC",
+  "overseas_buyer_address": "100 Example Street, Austin, TX 78701, USA",
+  "overseas_buyer_country": "United States",
+  "overseas_buyer_type": "company",
+  "buyer_is_payment_intermediary": false,
+  "effective_date": "June 29, 2026",
+  "term_duration": "month to month",
+  "end_date": "March 31, 2026",
+  "scope_of_work": "Software development and quality assurance testing for web applications",
+  "compensation_amount": "USD 1,050",
+  "compensation_currency": "USD",
+  "compensation_frequency": "per month",
+  "payment_terms": "payment due within ten (10) days after receipt of invoice",
+  "invoice_cadence": "monthly",
+  "draft_or_sample_watermark": false,
+  "pages_signed": "all_pages",
+  "exporter_signature_block": {
+   "signatory_name": "Priya Kulkarni",
+   "title": "Contractor",
+   "date": "June 29, 2026",
+   "signature_present": true,
+   "signature_type": "electronic_platform"
+  },
+  "buyer_signature_block": {
+   "signatory_name": "Jane Doe",
+   "title": "Head of Engineering",
+   "date": "June 29, 2026",
+   "signature_present": true,
+   "signature_type": "electronic_platform"
+  }
+ },
+ "confidence": {},
+ "skydo": {
+  "business_legal_name": "PRIYA MAHESH KULKARNI",
+  "communication_address": "Plot No 13, Near Chamat Supar Market, TB Toli, Lohoya Ward, Gondia, Gondiya, Maharashtra, India, 441601",
+  "business_type": "FREELANCER",
+  "business_description": "Freelance software development and testing"
+ },
+ "review_date": "2026-12-11"
+}

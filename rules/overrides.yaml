@@ -1,0 +1,28 @@
+# Deliberate deviations from the workbook, applied by `import-rules` on top of it.
+# Every entry must also be explained in rules/CHANGELOG.md. Keys are rule ids; values replace
+# the generated field of the same name (dicts such as `params` are merged).
+CON-13:
+  rule_text: Signature and printed name present (title and date not required; changed 2026-12-15, see rules/CHANGELOG.md)
+  params:
+    required: [signatory_name, signature]
+UB-16:
+  right:
+    also_skydo: [business_legal_name, correspondent_name, proprietor_registered_name, proprietor_full_name, proprietor_name]
+UB-14:
+  params:
+    skip_if_right_too_short: true
+UB-15:
+  status: implemented
+  right:
+    source: skydo
+    fields: [gst_address]
+    not_applicable_if_missing: no GST registration (principal place of business) on file for this exporter
+CON-25:
+  right:
+    fields: [business_legal_name, proprietor_registered_name, proprietor_full_name, proprietor_name]
+CON-27:
+  right:
+    not_applicable_if_missing: no declared business description on file, and the contract states the services or role (the contract is the only evidence)
+UB-10:
+  params:
+    no_expiry_table: true

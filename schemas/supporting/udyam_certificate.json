@@ -1,0 +1,156 @@
+{
+  "instructions": {
+    "system_prompt": "This document is submitted as an Udyam Registration Certificate (MSME registration) issued in India. It may be a digital PDF, a scan or a photo, and it may have several pages. Extract each field exactly as it appears on the document. If a field is not present or not readable, return null. Always return every field in the schema, using null for any field that is missing. Do not infer, calculate, convert or guess any value. Take the details from the certificate itself, not from any cover page, instructions page or disclaimer. First decide what the document actually is. If it is not an Udyam Registration Certificate (for example an invoice, a bill, an ID card or photograph, or a different registration or certificate), set document_type_as_shown to what it is and return null for every other field, even if the document shows a similar name, address or date. The certificate may be in Hindi or another language; return values in the language printed.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "document_type_as_shown": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "udyam_registration_certificate",
+            "udyog_aadhaar_memorandum",
+            "shop_and_establishment_certificate",
+            "trade_licence",
+            "gumasta_registration",
+            "certificate_of_practice",
+            "iec_certificate",
+            "gst_certificate",
+            "invoice",
+            "utility_bill",
+            "pan_card",
+            "aadhaar_card",
+            "photograph_of_person",
+            "iata_registration",
+            "other",
+            null
+          ],
+          "description": "What this document actually is, decided from its own title and content, not from the file name or from what the uploader says. udyam_registration_certificate: the Udyam Registration Certificate issued by the Ministry of MSME. udyog_aadhaar_memorandum: an older Udyog Aadhaar Memorandum or MSME Udyog Aadhaar acknowledgement. shop_and_establishment_certificate: a registration, licence or intimation receipt (acknowledgement of registration) under a state Shops and Establishments Act, Shops Act or Gumasta Act issued by a labour department, municipal body or similar. trade_licence: a trade, health or business licence issued by a municipal corporation, municipality, panchayat or similar local body, or a similar licence for a regulated trade. certificate_of_practice: a certificate of practice or membership certificate of a professional body such as ICAI, ICSI, ICMAI, a State Bar Council or Medical Council. iec_certificate: an Importer Exporter Code (IEC) certificate or IEC application / details print issued by or headed Directorate General of Foreign Trade (DGFT). gst_certificate: a GST registration certificate. invoice: a commercial invoice, tax invoice or bill. utility_bill: an electricity, water, gas, telephone or internet bill. pan_card: a PAN card. aadhaar_card: an Aadhaar card. photograph_of_person: a photograph of a person or place with no document text. iata_registration: an IATA agent registration, TIDS or customer portal page. other: any other document. Return null only if the document is unreadable."
+        },
+        "udyam_registration_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Udyam Registration Number exactly as written, in the form UDYAM-XX-00-0000000. Do not return a PAN, GSTIN, Aadhaar, IEC or Udyog Aadhaar number. Return null if not present."
+        },
+        "enterprise_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the enterprise exactly as written next to the label 'Name of Enterprise' (Hindi: उद्यम का नाम). Do not return an entry from the 'Name of Unit(s)' table, the owner's name or the premises name. Return null if not present."
+        },
+        "owner_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the owner, proprietor, partner or Karta exactly as written, only from a field labelled 'Name of Unit Owner', 'Owner Name', 'Name of the Proprietor' or similar (Hindi: मालिक / स्वामी का नाम). Many certificates have no such field: then return null. Never return the enterprise name, an entry from the 'Name of Unit(s)' table, the premises name or a contact person. Return null if not present."
+        },
+        "type_of_organisation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Legal type of organisation exactly as written next to the label 'Type of Organisation', e.g. 'Proprietary', 'Partnership', 'Hindu Undivided Family', 'Private Limited Company'. Do not return the enterprise type (Micro, Small, Medium) or the major activity (Services, Trading, Manufacturing). Many certificates have no such field: then return null."
+        },
+        "nic_codes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Every NIC activity row in the 'National Industry Classification' table, one object per row, exactly as written. Include rows for both manufacturing and services. Do not return the date of commencement or any other table. Return null if no NIC code is shown.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nic_code": {
+                "type": "string",
+                "description": "NIC code exactly as printed, e.g. '62099'."
+              },
+              "activity_description": {
+                "type": "string",
+                "description": "Description printed next to the 5-digit code in the NIC 5 Digit column, exactly as written. Do not return the value of the 'Activity' column (e.g. Services, Trading, Manufacturing)."
+              }
+            },
+            "required": [
+              "nic_code",
+              "activity_description"
+            ]
+          }
+        },
+        "official_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Official address of the enterprise exactly as written, built from the address fields (flat or door number, premises, village or town, block, road or street, city, district, state, PIN). Join the lines with a single space; if a word is broken across two lines, join it back without a space. Do not return the address of a branch or additional place of business unless it is the only address, and do not return the address of the Udyam portal or the Ministry. Return null if not present."
+        },
+        "pin_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "6-digit PIN code of the official address exactly as written. Return null if no PIN code is shown."
+        },
+        "mobile_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Mobile number of the enterprise exactly as written. Do not return a landline or the phone number of the Ministry or portal. Return null if not present."
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Email address of the enterprise exactly as written. Do not return the email of the Ministry or portal. Return null if not present."
+        },
+        "date_of_incorporation_or_registration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date of incorporation or date of commencement of the enterprise exactly as written, e.g. '15/03/2019'. Do not return the date of Udyam registration or the date the certificate was printed. Return null if not present."
+        },
+        "date_of_udyam_registration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date of Udyam registration or certificate date exactly as written, e.g. 'Date of Udyam Registration'. Do not return the incorporation date, the print date or the date of last update. Return null if not present."
+        },
+        "qr_code_present": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "yes",
+            "no",
+            null
+          ],
+          "description": "yes if a QR code is printed anywhere on the certificate, including the footer of the last page; check every page. no only if every page is legible and none has a QR code. Return null if the document is not an Udyam certificate or the image is too poor to tell."
+        }
+      },
+      "required": [
+        "document_type_as_shown",
+        "udyam_registration_number",
+        "enterprise_name",
+        "owner_name",
+        "type_of_organisation",
+        "nic_codes",
+        "official_address",
+        "pin_code",
+        "mobile_number",
+        "email",
+        "date_of_incorporation_or_registration",
+        "date_of_udyam_registration",
+        "qr_code_present"
+      ]
+    }
+  }
+}

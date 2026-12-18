@@ -1,0 +1,126 @@
+{
+  "instructions": {
+    "system_prompt": "This document is submitted as a trade licence issued in India by a municipal corporation, municipality, panchayat or other local authority. It may also be a similar business licence (for example an IATA-style or other regulatory licence). It may be a digital PDF, a scan or a photo, and it may have several pages. Extract each field exactly as it appears on the document. If a field is not present or not readable, return null. Always return every field in the schema, using null for any field that is missing. Do not infer, calculate, convert or guess any value. Take the details from the licence itself, not from a cover page, application form or payment receipt. First decide what the document actually is. If it is not a trade licence or similar municipal / regulatory business licence (an IATA registration page is an accepted variant: extract it) (for example an invoice, a bill, an ID card or photograph, or a different registration or certificate), set document_type_as_shown to what it is and return null for every other field, even if the document shows a similar name, address or date.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "document_type_as_shown": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "udyam_registration_certificate",
+            "udyog_aadhaar_memorandum",
+            "shop_and_establishment_certificate",
+            "trade_licence",
+            "gumasta_registration",
+            "certificate_of_practice",
+            "iec_certificate",
+            "gst_certificate",
+            "invoice",
+            "utility_bill",
+            "pan_card",
+            "aadhaar_card",
+            "photograph_of_person",
+            "iata_registration",
+            "other",
+            null
+          ],
+          "description": "What this document actually is, decided from its own title and content, not from the file name or from what the uploader says. udyam_registration_certificate: the Udyam Registration Certificate issued by the Ministry of MSME. udyog_aadhaar_memorandum: an older Udyog Aadhaar Memorandum or MSME Udyog Aadhaar acknowledgement. shop_and_establishment_certificate: a registration, licence or intimation receipt (acknowledgement of registration) under a state Shops and Establishments Act, Shops Act or Gumasta Act issued by a labour department, municipal body or similar. trade_licence: a trade, health or business licence issued by a municipal corporation, municipality, panchayat or similar local body, or a similar licence for a regulated trade. certificate_of_practice: a certificate of practice or membership certificate of a professional body such as ICAI, ICSI, ICMAI, a State Bar Council or Medical Council. iec_certificate: an Importer Exporter Code certificate issued by DGFT. gst_certificate: a GST registration certificate. invoice: a commercial invoice, tax invoice or bill. utility_bill: an electricity, water, gas, telephone or internet bill. pan_card: a PAN card. aadhaar_card: an Aadhaar card. photograph_of_person: a photograph of a person or place with no document text. iata_registration: an IATA agent registration, TIDS or customer portal page. other: any other document. Return null only if the document is unreadable."
+        },
+        "licence_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Licence, trade licence, enlistment, certificate or registration code exactly as written (for an IATA page, the IATA Code), including letters, slashes or dashes. Do not return an application, receipt, GSTIN, PAN, assessment or QR verification number. Return null if not present."
+        },
+        "holder_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the person to whom the licence is granted, the licensee or owner, exactly as written. Do not return the name of the business unless it is the only name shown. Return null if not present."
+        },
+        "business_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the business, firm or establishment exactly as written. Return null if not present."
+        },
+        "business_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address of the business or premises exactly as written. Join the lines with a single space; if a word is broken across two lines, join it back without a space. Do not return the licence holder's residential address if a separate business address is shown, and do not return the address of the issuing office. Return null if not present."
+        },
+        "pin_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "6-digit PIN code of the business address exactly as written. Return null if no PIN code is shown."
+        },
+        "nature_of_trade": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Nature of trade, business or activity the licence covers, exactly as written. Return null if not present."
+        },
+        "issuing_authority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the authority that issued the licence exactly as written, e.g. a municipal corporation, municipality or panchayat. Return null if not present."
+        },
+        "date_of_issue": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the licence was issued, exactly as written. Do not return the validity or renewal date or the print date. Return null if not present."
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date from which the licence is valid, exactly as written. Return null if not present."
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date until which the licence is valid, exactly as written, taken from a label such as 'Valid up to', 'Valid till', 'Expiry Date' or 'Licence period to'. Do not calculate a date from the issue date or a licence year or a number of years. Return null if no end date is printed."
+        },
+        "validity_statement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Any statement about the period of validity exactly as written, e.g. 'Valid for the year 2025-26', 'Valid up to 31 March 2027', 'Permanent'. Return null if none is stated."
+        }
+      },
+      "required": [
+        "document_type_as_shown",
+        "licence_number",
+        "holder_name",
+        "business_name",
+        "business_address",
+        "pin_code",
+        "nature_of_trade",
+        "issuing_authority",
+        "date_of_issue",
+        "valid_from",
+        "valid_until",
+        "validity_statement"
+      ]
+    }
+  }
+}

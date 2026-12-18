@@ -1,0 +1,27 @@
+{
+ "_synthetic": true,
+ "_note": "clean_pass",
+ "values": {
+  "utility_provider": "Torrent Power",
+  "utility_type": "electricity",
+  "service_description": "LT-1 Dom",
+  "account_holder_name": "Mr. Arun Vinod Joshi",
+  "service_address": "12 Example Society, Navrangpura, Ahmedabad, Gujarat",
+  "service_pin_code": "380009",
+  "consumer_numbers": [
+   {
+    "label": "Service No",
+    "value": "AHM123456"
+   }
+  ],
+  "bill_date": "16-Oct-2026",
+  "billing_period": "16-SEP-2026 to 15-OCT-2026"
+ },
+ "confidence": {},
+ "skydo": {
+  "business_legal_name": "ARUN VINOD JOSHI",
+  "business_type": "SOLE_PROPRIETORSHIP",
+  "communication_address": "12, Example Society, Navrangpura, Ahmedabad, Gujarat, India, 380009"
+ },
+ "review_date": "2026-11-20"
+}

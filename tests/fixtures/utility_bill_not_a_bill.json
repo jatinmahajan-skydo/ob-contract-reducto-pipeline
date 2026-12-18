@@ -1,0 +1,21 @@
+{
+ "_synthetic": true,
+ "values": {
+  "utility_provider": null,
+  "utility_type": "other",
+  "service_description": null,
+  "account_holder_name": null,
+  "service_address": null,
+  "service_pin_code": null,
+  "consumer_numbers": null,
+  "bill_date": null,
+  "billing_period": null
+ },
+ "confidence": {},
+ "skydo": {
+  "business_legal_name": "ARUN VINOD JOSHI",
+  "business_type": "SOLE_PROPRIETORSHIP",
+  "communication_address": "12, Example Society, Navrangpura, Ahmedabad, Gujarat, India, 380009"
+ },
+ "review_date": "2026-11-20"
+}

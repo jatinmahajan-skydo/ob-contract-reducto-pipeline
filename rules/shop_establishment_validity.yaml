@@ -1,0 +1,259 @@
+enabled: true   # set to false to switch the table off (UB-10 then sends every no-expiry certificate to a person)
+status: DRAFT, researched from public web sources on 2026-12-15; NOT yet reviewed by compliance
+how_to_use: UB-10 uses this only when a Shop and Establishment certificate has no expiry date. A state listed as 'perpetual' with medium or high confidence counts as valid; every other state, and a certificate whose state cannot be read, goes to manual review. Correct any row here after compliance review; no code change is needed.
+states:
+  Andhra Pradesh:
+    validity: renewal_required
+    confidence: medium
+    rule_in_plain_words: Renewal required (1 year or prescribed period); online auto-renewal since about 2021.
+    suggested_pipeline_use: Send to a person
+    source: https://www.indiacode.nic.in/bitstream/123456789/8549/1/act_20_of_1988.pdf
+    notes: Renewal period under auto-renewal unclear. Amended 2025.
+  Arunachal Pradesh:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: Sources conflict on whether the Act exists and on renewal.
+    suggested_pipeline_use: Send to a person
+    source: https://factohr.com/arunachal-pradesh-shops-and-establishments-act/
+    notes: No official source found.
+  Assam:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: Portal still shows annual auto-renewal under the 1971 Act; a 2022 Act in force 2025 may set 5-year
+      validity.
+    suggested_pipeline_use: Send to a person
+    source: https://labourcommissioner.assam.gov.in/information-and-services-level-two/auto-renewal-shops-and-establishments/registration-auto-renewal-shops-establishments
+    notes: New Act text not read.
+  Bihar:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: 1955 Rules say renewable, another rule says valid until closure; a 2025 Act was reportedly repealed.
+    suggested_pipeline_use: Send to a person
+    source: https://www.legitquest.com/act/the-bihar-shops-establishments-rules-1955/7582
+    notes: Conflicting rules; repeal unverified.
+  Chhattisgarh:
+    validity: perpetual
+    confidence: medium
+    rule_in_plain_words: Renewal omitted by a 2019 rules amendment; valid until closure.
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://www.simpliance.in/India/LEI/govt_notification/chhattisgarh/amendment-to-the-chhattisgarh-shops-and-commercial-establishment-rules-1959-597
+    notes: Older guides still say 5 years.
+  Delhi:
+    validity: perpetual
+    confidence: high
+    rule_in_plain_words: Renewal (previously every 21 years) abolished by rules notified 9 Dec 2025.
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://egazette.gov.in/WriteReadData/2025/268431.pdf
+    notes: A 2026 amendment may limit coverage to 20+ employees.
+  Goa:
+    validity: renewal_required
+    confidence: medium
+    rule_in_plain_words: 1-year licence, renewable; online auto-renewal.
+    suggested_pipeline_use: Send to a person
+    source: https://labour.goa.gov.in/procedure-and-checklist-for-registration-renewal-and-amendment-under-labour-laws/
+    notes: A 2025 Act may supersede; unclear.
+  Gujarat:
+    validity: perpetual
+    confidence: medium
+    rule_in_plain_words: 2019 Act removed periodic renewal; valid until ownership or business changes.
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://www.khaitanco.com/thought-leadership/gujarat-shops-and-establishments
+    notes: Old-Act certificates stay valid until their expiry.
+  Haryana:
+    validity: perpetual
+    confidence: medium
+    rule_in_plain_words: Renewal exempted in 2018; 2025 amendment keeps certificate valid until cancelled.
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://www.ey.com/en_in/technical/alerts-hub/2025/11/amendments-in-the-haryana-shops-and-commercial-establishments-act-1958
+    notes: Now reportedly 20+ workers only.
+  Himachal Pradesh:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: 1969 Act says 5-year renewal; a 2026 amendment may change it.
+    suggested_pipeline_use: Send to a person
+    source: https://himachal.nic.in/WriteReadData/l892s/10_l892s/THE HIMACHAL PRADESH SHOPS AND COMMERCIAL ESTABLISHMENTS
+      ACT, 1969-57966166.pdf
+    notes: Sources conflict (5 years vs annual).
+  Jharkhand:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: 'Sources conflict: up to 10 years, lifetime, or 1 year.'
+    suggested_pipeline_use: Send to a person
+    source: https://www.keka.com/compliance/acts/jharkhand-shops-and-establishments-act
+    notes: No official source found.
+  Karnataka:
+    validity: perpetual
+    confidence: medium
+    rule_in_plain_words: Renewal removed by a 2026 amendment; valid until the business ceases.
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://www.sgcms.com/regulatory-updates/karnataka-no-renewal-of-shops-establishments-registration/
+    notes: Based on regulatory-update sites, not the gazette.
+  Kerala:
+    validity: renewal_required
+    confidence: medium
+    rule_in_plain_words: Valid 1 year; renewal annual, now processed automatically on payment.
+    suggested_pipeline_use: Send to a person
+    source: https://www.indiacode.nic.in/bitstream/123456789/17191/3/ks.pdf
+    notes: Auto-renewal, not abolition.
+  Madhya Pradesh:
+    validity: perpetual
+    confidence: medium
+    rule_in_plain_words: 2019 notification exempts renewal; valid until closure.
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://complinity.com/legal-update/exemption-from-renewal-of-shops-and-establishment-registration-230/
+    notes: Single secondary source.
+  Maharashtra:
+    validity: varies
+    confidence: low
+    rule_in_plain_words: Reported perpetual since a 2019 GR, but some sources still say up to 10 years with renewal; threshold
+      raised to 20 workers.
+    suggested_pipeline_use: Send to a person
+    source: https://www.indiacode.nic.in/bitstream/123456789/19710/1/shops_and_establishments.pdf
+    notes: Sources conflict.
+  Manipur:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: Annual renewal reported, but a 2024 Act exempts renewal; scope unclear.
+    suggested_pipeline_use: Send to a person
+    source: https://manipur.gov.in/wp-content/uploads/2026/04/Manipur-Labour-Laws-Exemption-from-Renewal-of-Registration-and-License-by-Establishments-Act-2024.pdf
+    notes: Official PDFs not readable.
+  Meghalaya:
+    validity: renewal_required
+    confidence: medium
+    rule_in_plain_words: Valid for a calendar year; renewed every year.
+    suggested_pipeline_use: Send to a person
+    source: https://www.indiacode.nic.in/bitstream/123456789/17737/1/the_meghalaya_shops_and_establishment_act%2C_2004_%28act_no._4_of_2004%29.pdf
+    notes: Threshold now 5 employees.
+  Mizoram:
+    validity: renewal_required
+    confidence: low
+    rule_in_plain_words: Valid 12 months, renewed on Form A; 2026 ordinance effect unknown.
+    suggested_pipeline_use: Send to a person
+    source: https://elion.co.in/wp-content/uploads/2024/09/mizoram-shops-and-establishments-acts-and-rules.pdf
+    notes: No authoritative statement.
+  Nagaland:
+    validity: renewal_required
+    confidence: medium
+    rule_in_plain_words: Renewed every 12 months through the Labour Department portal.
+    suggested_pipeline_use: Send to a person
+    source: https://eodb.labour.nagaland.gov.in/static/shop/policy/Registration-Renewal-Shops-Estt.pdf
+    notes: Act year inconsistent; 2025 amendment unconfirmed.
+  Odisha:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: 1958 Rules say 1 year; a guide says valid until revoked with 5-yearly fee; 2025 amendment.
+    suggested_pipeline_use: Send to a person
+    source: https://pareshram-labour.odisha.gov.in/en/node/165
+    notes: Sources conflict.
+  Punjab:
+    validity: renewal_required
+    confidence: medium
+    rule_in_plain_words: 'Renewable annually by 31 March; 2025 amendment: only 20+ workers register.'
+    suggested_pipeline_use: Send to a person
+    source: https://www.pblabour.gov.in/assets/Pdf/documents/pdf/Procedures/Procedure_under_Shop_Act.pdf
+    notes: Smaller establishments only intimate.
+  Rajasthan:
+    validity: perpetual
+    confidence: medium
+    rule_in_plain_words: Renewal removed by 2019 amendment rules; one-time fee.
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://teamleaseregtech.com/updates/article/7469/rajsthan-government-notifies-the-rajasthan-shops-and-commercial-establ/
+    notes: Some sites still mention renewal.
+  Sikkim:
+    validity: renewal_required
+    confidence: low
+    rule_in_plain_words: Reported valid to the end of the calendar year; renew annually.
+    suggested_pipeline_use: Send to a person
+    source: https://industries.sikkim.gov.in/visitors/schemedetails/30
+    notes: Commercial guides only.
+  Tamil Nadu:
+    validity: perpetual
+    confidence: low
+    rule_in_plain_words: Reported no renewal, but other sites say 5 years; threshold 10 workers.
+    suggested_pipeline_use: Send to a person
+    source: https://factohr.com/tamil-nadu-shops-and-establishments-act/
+    notes: Sources conflict.
+  Telangana:
+    validity: renewal_required
+    confidence: medium
+    rule_in_plain_words: Valid to 31 December; renewed every year.
+    suggested_pipeline_use: Send to a person
+    source: https://www.india.gov.in/application-form-renewal-registration-certificate-shopestablishment-telangana
+    notes: Calendar-year detail from guides.
+  Tripura:
+    validity: perpetual
+    confidence: medium
+    rule_in_plain_words: Registration (section 16) deleted by 2021 amendment; local trade licence instead.
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://labour.tripura.gov.in/sites/default/files/2023-11/Tripura%20Shops%20and%20EStablishments%20%28fifth%20amendment%29%20Act%2C%202021%20%281%29.pdf
+    notes: Labour pages still list renewal.
+  Uttar Pradesh:
+    validity: perpetual
+    confidence: low
+    rule_in_plain_words: 2019 amendment reportedly removed renewal; older guides say 5 years.
+    suggested_pipeline_use: Send to a person
+    source: https://www.apnilaw.com/resources/uttar-pradesh-shop-registration-renewal-what-is-unclear/
+    notes: No official confirmation.
+  Uttarakhand:
+    validity: intimation_only
+    confidence: medium
+    rule_in_plain_words: Registration reported perpetual with no renewal; 2025 change to 20+ employees.
+    suggested_pipeline_use: Send to a person
+    source: https://highcourtofuttarakhand.gov.in/files/Shops_and_Establishments_(Regulation_of_Employment_and_Conditions_of_Service)__Act,_2017.pdf
+    notes: Secondary sources.
+  West Bengal:
+    validity: renewal_required
+    confidence: low
+    rule_in_plain_words: Reported valid 3 years and renewable; 2026 amendment bill pending.
+    suggested_pipeline_use: Send to a person
+    source: https://silpasathi.wb.gov.in/service-delivery-timeline
+    notes: Guides disagree on the period.
+  Jammu and Kashmir:
+    validity: varies
+    confidence: low
+    rule_in_plain_words: 'New 2025 Act: optional below 20 employees; terms up to 10 years reported.'
+    suggested_pipeline_use: Send to a person
+    source: https://prsindia.org/files/bills_acts/acts_states/jammu-and-kashmir/2025/Act6of2025JK.pdf
+    notes: Commencement and terms from one site.
+  Ladakh:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: Appears to use the J&K 1966 Act with renewal.
+    suggested_pipeline_use: Send to a person
+    source: https://ladakh.gov.in/labour/
+    notes: Unconfirmed.
+  Chandigarh:
+    validity: intimation_only
+    confidence: low
+    rule_in_plain_words: '2025 amendment: up to 20 workers only give information; larger ones register.'
+    suggested_pipeline_use: Send to a person
+    source: https://www.tribuneindia.com/news/chandigarh/chandigarh-employers-of-up-to-20-workers-exempted-from-punjab-shops-act-compliance
+    notes: Renewal for larger ones unconfirmed.
+  Puducherry:
+    validity: varies
+    confidence: low
+    rule_in_plain_words: Renewable under the 1964 Act; a 2022 gazette reportedly removed renewal for 10+ persons.
+    suggested_pipeline_use: Send to a person
+    source: https://labour.py.gov.in/puducherry-shops-and-establishments-act-1964
+    notes: Gazette not read.
+  Andaman and Nicobar Islands:
+    validity: perpetual
+    confidence: medium
+    rule_in_plain_words: '2025 amendment: valid for the life of the establishment; 20+ employees.'
+    suggested_pipeline_use: 'Candidate: treat a certificate with no expiry date as valid'
+    source: https://factohr.com/andaman-nicobar-shops-and-establishments-act/
+    notes: Secondary sources only.
+  Dadra and Nagar Haveli and Daman and Diu:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: New 2025 Rules; validity reportedly until ownership or business changes.
+    suggested_pipeline_use: Send to a person
+    source: https://egazette.gov.in/WriteReadData/2025/267840.pdf
+    notes: Unconfirmed.
+  Lakshadweep:
+    validity: unclear
+    confidence: low
+    rule_in_plain_words: No verified Act or registration regime found.
+    suggested_pipeline_use: Send to a person
+    source: https://lakshadweep.gov.in/departments/labour-employment-and-training/
+    notes: Needs written confirmation.

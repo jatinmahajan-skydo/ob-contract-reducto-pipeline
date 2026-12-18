@@ -1,0 +1,139 @@
+{
+  "instructions": {
+    "system_prompt": "This document is submitted as a certificate of practice or professional membership certificate issued in India, for example by the ICAI (Chartered Accountants), ICSI (Company Secretaries), ICMAI (Cost Accountants), a State Bar Council, a Medical Council or an AYUSH council. It may be a digital PDF, a scan or a photo, and it may have several pages. Extract each field exactly as it appears on the document. If a field is not present or not readable, return null. Always return every field in the schema, using null for any field that is missing. Do not infer, calculate, convert or guess any value. Take the details from the certificate itself, not from a cover page or an invoice. First decide what the document actually is. If it is not a certificate of practice or professional membership certificate (for example an invoice, a bill, an ID card or photograph, or a different registration or certificate), set document_type_as_shown to what it is and return null for every other field, even if the document shows a similar name, address or date.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "document_type_as_shown": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "udyam_registration_certificate",
+            "udyog_aadhaar_memorandum",
+            "shop_and_establishment_certificate",
+            "trade_licence",
+            "gumasta_registration",
+            "certificate_of_practice",
+            "iec_certificate",
+            "gst_certificate",
+            "invoice",
+            "utility_bill",
+            "pan_card",
+            "aadhaar_card",
+            "photograph_of_person",
+            "iata_registration",
+            "other",
+            null
+          ],
+          "description": "What this document actually is, decided from its own title and content, not from the file name or from what the uploader says. udyam_registration_certificate: the Udyam Registration Certificate issued by the Ministry of MSME. udyog_aadhaar_memorandum: an older Udyog Aadhaar Memorandum or MSME Udyog Aadhaar acknowledgement. shop_and_establishment_certificate: a registration, licence or intimation receipt (acknowledgement of registration) under a state Shops and Establishments Act, Shops Act or Gumasta Act issued by a labour department, municipal body or similar. trade_licence: a trade, health or business licence issued by a municipal corporation, municipality, panchayat or similar local body, or a similar licence for a regulated trade. certificate_of_practice: a certificate of practice or membership certificate of a professional body such as ICAI, ICSI, ICMAI, a State Bar Council or Medical Council. iec_certificate: an Importer Exporter Code certificate issued by DGFT. gst_certificate: a GST registration certificate. invoice: a commercial invoice, tax invoice or bill. utility_bill: an electricity, water, gas, telephone or internet bill. pan_card: a PAN card. aadhaar_card: an Aadhaar card. photograph_of_person: a photograph of a person or place with no document text. iata_registration: an IATA agent registration, TIDS or customer portal page. other: any other document. Return null only if the document is unreadable."
+        },
+        "holder_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the professional to whom the certificate is issued, exactly as written, including titles such as CA, CS or Dr. if printed with the name. Do not return the name of the issuing body, a signatory or a firm. Return null if not present."
+        },
+        "membership_or_registration_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Membership, enrolment or registration number exactly as written. Do not return a certificate-of-practice number here if a separate membership number is shown. Return null if not present."
+        },
+        "cop_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Certificate of Practice number exactly as written, if it is a separate number from the membership number. Return null if not present."
+        },
+        "issuing_body": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the professional body or council that issued the certificate exactly as written, e.g. 'The Institute of Chartered Accountants of India'. Return null if not present."
+        },
+        "profession": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Profession or category exactly as written, e.g. 'Chartered Accountant', 'Advocate', 'Company Secretary'. Return null if not present."
+        },
+        "date_of_birth": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date of birth of the holder exactly as written. Do not return any other date. Return null if not shown."
+        },
+        "photo_present": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "yes",
+            "no",
+            null
+          ],
+          "description": "yes if a photograph of the holder is printed on the certificate, no if the document is a legible certificate of practice and has none. Return null if the document is not a certificate of practice or the image is too poor to tell."
+        },
+        "date_of_issue": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the certificate was issued, exactly as written. Return null if not present."
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date until which the certificate is valid, exactly as written, from a label such as 'Valid up to' or 'Validity'. Do not calculate a date. Return null if no end date is printed."
+        },
+        "validity_statement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Any statement about the period of validity exactly as written, e.g. 'Valid for the year 2025-26', 'Life Member'. Return null if none is stated."
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address of the holder or practice exactly as written, only if the certificate states one. Join the lines with a single space; if a word is broken across two lines, join it back without a space. Do not return the address of the issuing body. Return null if not stated."
+        },
+        "pin_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "6-digit PIN code of that address exactly as written. Return null if no PIN code is shown."
+        }
+      },
+      "required": [
+        "document_type_as_shown",
+        "holder_name",
+        "membership_or_registration_number",
+        "cop_number",
+        "issuing_body",
+        "profession",
+        "date_of_birth",
+        "photo_present",
+        "date_of_issue",
+        "valid_until",
+        "validity_statement",
+        "address",
+        "pin_code"
+      ]
+    }
+  }
+}

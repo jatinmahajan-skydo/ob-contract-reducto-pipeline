@@ -1,0 +1,47 @@
+{
+ "_synthetic": true,
+ "values": {
+  "document_type": null,
+  "relationship_as_stated": null,
+  "exporter_name": null,
+  "exporter_address": null,
+  "overseas_buyer_name": null,
+  "overseas_buyer_address": null,
+  "overseas_buyer_country": null,
+  "overseas_buyer_type": null,
+  "buyer_is_payment_intermediary": false,
+  "effective_date": null,
+  "term_duration": null,
+  "end_date": null,
+  "scope_of_work": null,
+  "compensation_amount": null,
+  "compensation_currency": null,
+  "compensation_frequency": null,
+  "payment_terms": null,
+  "invoice_cadence": null,
+  "draft_or_sample_watermark": false,
+  "pages_signed": null,
+  "exporter_signature_block": {
+   "signatory_name": null,
+   "title": null,
+   "date": null,
+   "signature_present": false,
+   "signature_type": null
+  },
+  "buyer_signature_block": {
+   "signatory_name": null,
+   "title": null,
+   "date": null,
+   "signature_present": false,
+   "signature_type": null
+  }
+ },
+ "confidence": {},
+ "skydo": {
+  "business_legal_name": "PRIYA MAHESH KULKARNI",
+  "communication_address": "Plot No 13, Near Chamat Supar Market, TB Toli, Lohoya Ward, Gondia, Gondiya, Maharashtra, India, 441601",
+  "business_type": "FREELANCER",
+  "business_description": "Freelance software development and testing"
+ },
+ "review_date": "2026-12-11"
+}

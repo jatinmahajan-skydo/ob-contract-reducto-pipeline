@@ -1,0 +1,573 @@
+{
+  "instructions": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "document_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "services_agreement",
+            "consulting_agreement",
+            "master_services_agreement",
+            "statement_of_work",
+            "offer_letter",
+            "employment_agreement",
+            "other",
+            null
+          ],
+          "description": "Type of document as titled. Use offer_letter for a letter offering a job or role, even if it calls the person a contractor."
+        },
+        "exporter_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the EXPORTER exactly as written, read ONLY from the exporter's party clause, its signature block or a 'Represented by' line — NEVER from the buyer's side. If the exporter is named only by a role such as 'the Trader' or 'the Contractor' with no name, return null."
+        },
+        "exporter_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address of the EXPORTER exactly as written, from the parties section, signature block or notices section. Join lines with a single space. Do not return a work location such as 'Remote - India' or a country on its own. Return null if not stated."
+        },
+        "overseas_buyer_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the OVERSEAS BUYER exactly as written, including suffixes such as LLC or Inc. Read ONLY from the buyer's party clause or signature block — NEVER the exporter's. Return null if the buyer is not named."
+        },
+        "overseas_buyer_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address of the OVERSEAS BUYER exactly as written, from the parties section, signature block or notices section. Join lines with a single space. If that address is in India, still return it exactly as written. Return null if not stated."
+        },
+        "contract_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The date of the contract exactly as written: the effective, commencement or start date; if there is none, the date the agreement was made, entered into or issued; if there is none, a date written next to a signature. Return null only if the document shows no such date."
+        },
+        "term_duration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Term or duration of the agreement exactly as written, e.g. 'month to month', 'until terminated', '12 months'. Return null if not stated."
+        },
+        "end_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "End or expiry date if explicitly stated, exactly as written. Return null if there is no fixed end date. Do not calculate."
+        },
+        "scope_of_work": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The services or role the EXPORTER will provide, as written, ONLY from the services section, statement of work, scope, deliverables, duties, role or job description. Copy only the description of the work itself. NEVER take text from intellectual-property, ownership, work-product, assignment, confidentiality, non-compete or definitions clauses (e.g. 'inventions, designs, software, documentation, reports and any other materials created' in an IP assignment clause is NOT a scope of work). Return null if the document only uses a defined term such as 'Services', refers to a separate statement of work without describing the work, or describes the work only inside such clauses."
+        },
+        "compensation_currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Currency of the main compensation as written, e.g. 'USD', '$', 'INR'. Return null if no amount is stated."
+        },
+        "compensation_amount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Main fixed fee, retainer, rate or salary payable to the exporter, exactly as written with its currency. Do not include bonuses or variable pay. Return null if no amount is stated."
+        },
+        "compensation_frequency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "How often the main compensation is paid or earned, as written, e.g. 'monthly', 'hourly', 'per project'. Return null if not stated."
+        },
+        "payment_terms": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "When and how the exporter is paid, as written, e.g. 'within 10 days of invoice', 'bank transfer'. Return null if not stated."
+        },
+        "invoice_cadence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "How often the exporter must invoice the buyer, as written, e.g. 'monthly'. Return null if invoicing is not mentioned."
+        },
+        "draft_or_sample_marking": {
+          "type": "boolean",
+          "description": "True if the document shows a DRAFT or SAMPLE watermark, stamp, header or label anywhere; false if it does not."
+        },
+        "pages_signed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "all_pages",
+            "signature_page_only",
+            null
+          ],
+          "description": "all_pages if signatures or initials appear on every page; signature_page_only if they appear only on the signature page or pages."
+        },
+        "exporter_signature_block": {
+          "type": "object",
+          "description": "Signature block of the EXPORTER.",
+          "properties": {
+            "signatory_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Name of the PERSON who signs for the EXPORTER: the printed name in or under the block, or the name shown in an e-signature stamp (e.g. a name followed by an IP address or timestamp). NEVER the business or party name that heads the block (e.g. in 'SERVICE PROVIDER — Acme Studio … John Doe', return 'John Doe'). Return null if no person's name is shown."
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Title, role or capacity of the signatory as written. Return null if blank."
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date written in or next to this signature block, exactly as written. Return null if blank; do not use any other date."
+            },
+            "signature_present": {
+              "type": "boolean",
+              "description": "True if any signature (handwritten, drawn, typed or e-signed) is present in this block, false if the signature line is empty."
+            },
+            "signature_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "handwritten",
+                "typed_name",
+                "electronic_platform",
+                null
+              ],
+              "description": "Decide ONLY from what is visible on the page, never from the PDF looking digital. electronic_platform ONLY if visible platform evidence is shown with or about this signature: a platform name or stamp (e.g. DocuSign envelope ID, 'Signed with Adobe Acrobat Sign', Zoho Sign, PandaDoc, Remote.com), an IP address, a signing date WITH a time of day (e.g. '2025-11-19 19:36'), or a certificate / audit-trail page. handwritten for a hand-drawn, wet-ink or scanned signature with none of that evidence. typed_name for a typed name with none of that evidence. Null if no signature."
+            }
+          },
+          "required": [
+            "signatory_name",
+            "title",
+            "date",
+            "signature_present",
+            "signature_type"
+          ]
+        },
+        "buyer_signature_block": {
+          "type": "object",
+          "description": "Signature block of the OVERSEAS BUYER.",
+          "properties": {
+            "signatory_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Name of the PERSON who signs for the OVERSEAS BUYER: the printed name in or under the block, or the name shown in an e-signature stamp (e.g. a name followed by an IP address or timestamp). NEVER the business or party name that heads the block (e.g. in 'CLIENT — Acme Studio … John Doe', return 'John Doe'). Return null if no person's name is shown."
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Title, role or capacity of the signatory as written. Return null if blank."
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date written in or next to this signature block, exactly as written. Return null if blank; do not use any other date."
+            },
+            "signature_present": {
+              "type": "boolean",
+              "description": "True if any signature (handwritten, drawn, typed or e-signed) is present in this block, false if the signature line is empty."
+            },
+            "signature_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "handwritten",
+                "typed_name",
+                "electronic_platform",
+                null
+              ],
+              "description": "Decide ONLY from what is visible on the page, never from the PDF looking digital. electronic_platform ONLY if visible platform evidence is shown with or about this signature: a platform name or stamp (e.g. DocuSign envelope ID, 'Signed with Adobe Acrobat Sign', Zoho Sign, PandaDoc, Remote.com), an IP address, a signing date WITH a time of day (e.g. '2025-11-19 19:36'), or a certificate / audit-trail page. handwritten for a hand-drawn, wet-ink or scanned signature with none of that evidence. typed_name for a typed name with none of that evidence. Null if no signature."
+            }
+          },
+          "required": [
+            "signatory_name",
+            "title",
+            "date",
+            "signature_present",
+            "signature_type"
+          ]
+        },
+        "buyer_location": {
+          "type": "object",
+          "description": "CON-03 / CON-24: where the OVERSEAS BUYER is.",
+          "properties": {
+            "in_india": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Is the OVERSEAS BUYER located in India? Only these tie a place to the buyer: (a) a city, state or country in the buyer's own address; (b) where the buyer is incorporated, registered or organised (e.g. 'a Delaware limited liability company'); (c) the governing law or the courts chosen in the contract (e.g. 'laws of the State of Wyoming'); (d) where the buyer itself, its team, clients or operations are said to be (e.g. 'given our work with US-based clients'); (e) a data-protection law the buyer follows (e.g. 'UK GDPR'). These NEVER tie a place to the buyer and must be ignored: intellectual-property, patent, copyright or trademark clauses (e.g. 'record the transfer in the United States Patent and Trademark Office'); references to statutes, acts or government offices (e.g. '17 U.S.C.', 'United States Copyright Act'); places that are part of the work or its subject (e.g. target markets, locations listed in an SEO or marketing plan, a client's customers' cities); email addresses, website or domain endings (e.g. '.au', '.co.uk') and phone codes; currencies (e.g. 'US dollars', 'USD'); places that belong only to the exporter. Answer 'yes' if (a)-(e) place the buyer in India. Answer 'no' only if (a)-(e) name a place outside India. Answer 'unclear' if none of (a)-(e) names a place for the buyer (even if ignored mentions exist), or if only an Indian city or state is named with no country."
+            },
+            "country": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The buyer's country as a 2-letter ISO code (e.g. US, GB, DE), from the place used in in_india. If only a US state is named (e.g. Delaware), return US. Return null if no place is named for the buyer."
+            },
+            "place": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The place named for the buyer, as written (a city, state or country only — never a street address), e.g. 'Delaware', 'State of New York', 'UK'. Null if none."
+            },
+            "quote": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The exact words from the document (up to about 25 words) of the clause that ties that place to the buyer: its address line, its registration or incorporation statement, the governing-law or courts clause, or the sentence about where the buyer, its team or clients are. Replace any person's name, street name, email or phone number with '…'. Must be one of (a)-(e) in in_india — never an email address, website, currency, IP or statute clause, or a description of the work. Null if none."
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "address",
+                "registration",
+                "governing_law_or_courts",
+                "team_or_clients",
+                "data_protection_law",
+                "none",
+                null
+              ],
+              "description": "Which of (a)-(e) in in_india gave the place: address, registration, governing_law_or_courts, team_or_clients or data_protection_law; 'none' if none of them names a place for the buyer."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence on what you saw."
+            }
+          },
+          "required": [
+            "in_india",
+            "country",
+            "place",
+            "quote",
+            "source",
+            "reason"
+          ]
+        },
+        "same_signatory": {
+          "type": "object",
+          "description": "CON-18: do the two parties have different signatories?",
+          "properties": {
+            "both_names_present": {
+              "type": "boolean",
+              "description": "True only if BOTH the exporter's and the buyer's signature blocks show a printed name of the person signing. False if either side has no printed signatory name."
+            },
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Did the SAME PERSON sign for both the exporter and the overseas buyer? FIRST: if both_names_present is false, or either side has no signature, the answer MUST be 'unclear' — never 'no'. Otherwise: answer 'yes' if the printed signatory names on the two sides are the same person, OR if the two signatures look the same (same handwriting, shape or image) even under different printed names; answer 'no' only if two different people sign: different printed names AND signatures that do not look alike; answer 'unclear' if you cannot see both signatures."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence on what you saw, without copying the names."
+            }
+          },
+          "required": [
+            "both_names_present",
+            "answer",
+            "reason"
+          ]
+        },
+        "e_signature": {
+          "type": "object",
+          "description": "CON-19: is an e-signature backed by a certificate or audit trail?",
+          "properties": {
+            "claimed_electronic": {
+              "type": "boolean",
+              "description": "True ONLY if the document says it is or will be signed electronically (e.g. 'shall be electronically signed', 'signed via DocuSign') OR shows visible e-signature platform evidence (a platform name or stamp, an IP address, a signing time of day next to a signature, or a certificate / audit-trail page). False otherwise — a hand-drawn, scanned or typed signature with no such statement or evidence is NOT electronic, even in a digital PDF. Wording that only ALLOWS or ACCEPTS electronic or scanned signatures is NOT such a statement (e.g. 'scanned or electronic signatures are valid and binding', 'may be signed electronically', 'may be executed in counterparts, including by electronic signature'): it does not say this copy was signed electronically."
+            },
+            "signing_record": {
+              "type": "boolean",
+              "description": "True if EACH signer's signature block shows, next to the signature, the signer's name together with a signing date WITH a time of day AND the signer's email address or IP address, as e-signature platforms print (e.g. 'Signed by the Contractor — A B — 2025-11-20 04:10 — ab@example.com'). False if any signer lacks this."
+            },
+            "certificate_present": {
+              "type": "boolean",
+              "description": "True if the document includes an e-signature certificate, audit trail or signing log: e.g. a page or section listing each signer with email, IP address, device, timestamp, signature hash, envelope or document ID; or headed 'Certificate of Completion', 'Audit trail', 'Audit log', 'Audit report', 'Document History', 'Signature Certificate', 'Contract event list'; or a footer such as 'Document e-signed by ...'. False if none."
+            },
+            "evidence": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The heading or label that shows the certificate, as written, without names, emails or addresses (e.g. 'Audit trail', 'Signature Certificate'). Null if none."
+            }
+          },
+          "required": [
+            "claimed_electronic",
+            "signing_record",
+            "certificate_present",
+            "evidence"
+          ]
+        },
+        "scope_specific": {
+          "type": "object",
+          "description": "CON-17: is the scope specific?",
+          "properties": {
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Does the scope of work (scope_of_work) describe CONCRETE work specific to this engagement? Answer 'yes' if it names specific deliverables, a technology or tool, a product, a domain with a qualifying detail, or a list of duties (e.g. 'Backend API development for an e-commerce platform', 'produce ten AI-generated videos per month', 'UI/UX design for a mobile banking app'). Answer 'no' if it is only a bare category or defined term (e.g. 'Services', 'Consulting', 'Professional services', 'services as agreed'). Answer 'unclear' if no scope is written."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence."
+            }
+          },
+          "required": [
+            "answer",
+            "reason"
+          ]
+        },
+        "contract_in_force": {
+          "type": "object",
+          "description": "CON-23: is the contract in force on the review date?",
+          "properties": {
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Is the contract still in force on {{REVIEW_DATE}}? Answer 'yes' if its end date is on or after that date, it is open-ended (e.g. 'until terminated', 'at-will', month to month), or it renews automatically. Answer 'no' if its stated end date, or its start date plus a fixed term with no renewal, is before that date. Answer 'unclear' if the document gives no end date, term or start date to judge from."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence."
+            }
+          },
+          "required": [
+            "answer",
+            "reason"
+          ]
+        },
+        "exporter_name_match": {
+          "type": "object",
+          "description": "CON-25: is the exporter the person or business on record?",
+          "properties": {
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Is the EXPORTER the same person or business as one of these names on record: {{KNOWN_NAMES}}? Compare TWO names from the contract with the names on record, separately: (1) the exporter's name from the exporter's party clause, and (2) the name of the person who signs for the exporter (the exporter's signature block, an e-signature stamp, or a 'Represented by' line). If EITHER of the two matches a name on record, the answer is 'yes' — a firm or trade name that does not match is fine when the signatory matches. Read both ONLY from the exporter's side — NEVER from the buyer's side. Matching is case-insensitive. Ignore titles (Mr, Mrs, Ms, Shri, Smt, Dr, M/s), company words (Pvt, Private, Ltd, Limited, LLP, Inc, LLC, Co, Corp) and punctuation. Answer 'yes' if, after that, the exporter name or the exporter's signatory matches a name on record: the same words in any order; a middle name or surname missing or given as an initial; a small spelling difference (e.g. Datta / Dutta); a shortened first name (e.g. 'Ram Shah' for 'Ramkumar Mohan Shah', or 'Ram' alone for 'Ramkumar S' when the shortened word is clearly the start of the first name on record and at least 4 letters); or a trade name used by the exporter when the person signing for the exporter or named after 'Represented by' is on record (e.g. 'Acme Web Studio, Represented by: Mr. A B' with 'A B' on record). Answer 'no' if the exporter is clearly a different person or business. Answer 'unclear' if no exporter name and no exporter signatory is written (e.g. only 'the Trader'), only some words match, or the name is in a non-Latin script."
+            },
+            "matched_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The exporter's name exactly as written on the contract that matched a name on record. Null if none matched."
+            },
+            "match_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "exporter_name",
+                "signatory_or_represented_by",
+                null
+              ],
+              "description": "Which name on the contract matched: the exporter's name, or the person signing / 'Represented by'. Null if none."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence on how they match or differ, without copying the names."
+            }
+          },
+          "required": [
+            "answer",
+            "matched_name",
+            "match_type",
+            "reason"
+          ]
+        },
+        "exporter_address_match": {
+          "type": "object",
+          "description": "CON-26: does the exporter's address match the one on record?",
+          "properties": {
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Does the EXPORTER's address on this contract match this address on record: {{SKYDO_ADDRESS}}? Answer 'yes' if both have the same 6-digit PIN code AND at least two matching locality words that are not the city or state (e.g. the same street, area, building or colony). Answer 'no' if the PIN codes differ and the locality words differ. Answer 'unclear' if the contract gives no exporter address, the PIN is missing on one side, only the city or state matches, or the address on record is missing or too short to compare."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence, without copying the addresses."
+            }
+          },
+          "required": [
+            "answer",
+            "reason"
+          ]
+        },
+        "scope_matches_business": {
+          "type": "object",
+          "description": "CON-27: does the work fit the declared business?",
+          "properties": {
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Is the work in this contract consistent with the exporter's declared business activity on record: \"{{BUSINESS_DESCRIPTION}}\"? The contract does not need to repeat those words; answer 'yes' if the services plausibly fall under that activity (e.g. 'backend API development' fits 'software development services'). Answer 'no' if the services are clearly a different kind of work. Answer 'unclear' if the contract does not describe the work, or the declared activity on record is missing."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence."
+            }
+          },
+          "required": [
+            "answer",
+            "reason"
+          ]
+        }
+      },
+      "required": [
+        "document_type",
+        "exporter_name",
+        "exporter_address",
+        "overseas_buyer_name",
+        "overseas_buyer_address",
+        "contract_date",
+        "term_duration",
+        "end_date",
+        "scope_of_work",
+        "compensation_currency",
+        "compensation_amount",
+        "compensation_frequency",
+        "payment_terms",
+        "invoice_cadence",
+        "draft_or_sample_marking",
+        "pages_signed",
+        "exporter_signature_block",
+        "buyer_signature_block",
+        "buyer_location",
+        "same_signatory",
+        "e_signature",
+        "scope_specific",
+        "contract_in_force",
+        "exporter_name_match",
+        "exporter_address_match",
+        "scope_matches_business"
+      ]
+    },
+    "system_prompt": "This document is submitted as a contract between an exporter and an overseas buyer. It may be a services, consulting or master services agreement, a statement of work, an offer letter or an employment agreement. The EXPORTER is the party based in India that provides the services and is paid; it may be called Service Provider, Consultant, Contractor, Payee, Freelancer, Employee, Candidate or Trader. The OVERSEAS BUYER is the party based outside India that receives the services or pays the exporter; it may be called Client, Company, Customer, Payer, Employer or Buyer. Read every page, including exhibits, statements of work, signature pages and any e-signature certificate or audit-trail pages. There are two kinds of fields. Reading fields: copy the value exactly as written; return null if it is not present or not readable; never infer, calculate or guess. Judgement fields (answers 'yes', 'no' or 'unclear'): follow the criteria in the field's description exactly, using only what the document shows and the reference data given in the description. Answer 'unclear' whenever the document does not let you decide with confidence; never guess 'yes' or 'no'. Each judgement has a reason field: write one short sentence on what you saw, without copying personal names, emails, phone numbers or addresses. Always return every field in the schema."
+  },
+  "note": "Reducto-led contract test, prompt v3 (18 Dec 2026: v2 plus signature type from visible evidence only, e-sign claim kept apart from proof, signing record accepted as proof, buyer place backed by a quoted clause; wording that only permits e-signatures is not an e-sign claim). Placeholders {{KNOWN_NAMES}}, {{SKYDO_ADDRESS}}, {{BUSINESS_DESCRIPTION}}, {{REVIEW_DATE}} are filled per exporter before the call (src/ob_pipeline/reducto_led.py)."
+}

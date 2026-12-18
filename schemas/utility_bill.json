@@ -1,0 +1,56 @@
+{
+  "instructions": {
+    "system_prompt": "This document is a utility bill, invoice, statement or receipt for electricity, gas, water, internet / broadband, telephone or mobile service, issued in India. It may be a digital PDF, a scan or a photo of a printed receipt. Extract each field exactly as it appears on the document. If a field is not present or not readable, return null. Always return every field in the schema, using null for any field that is missing. Do not infer, calculate, convert or guess any value. For multi-page documents, take the customer details and dates from the main bill page, usually the first page.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "utility_provider": {
+          "type": ["string", "null"],
+          "description": "Name of the company that provides the service, e.g. KSEB, BSNL, Reliance Jio, ACT Fibernet, BESCOM, Tata Power, as written on the bill. If a collection agent or retail company issued the invoice on behalf of the service provider, return the service provider. Return null if not present."
+        },
+        "utility_type": {
+          "type": ["string", "null"],
+          "enum": ["electricity", "gas", "water", "internet", "postpaid_mobile", "landline", "other", null],
+          "description": "Type of service billed. internet: broadband, fibre, fiber or wifi, including bills that also include a phone line. postpaid_mobile: a mobile phone connection billed after use. landline: a fixed telephone line with no internet or broadband on the bill. other: anything else, e.g. DTH or prepaid recharge. Decide only from what the bill shows; return null if it cannot be told."
+        },
+        "service_description": {
+          "type": ["string", "null"],
+          "description": "Plan, tariff or service name exactly as written, e.g. 'JioFiber_1M_699', 'Turbo 100 6M', 'LT-1 Dom', 'Bharat Fibre'. Return null if not present."
+        },
+        "account_holder_name": {
+          "type": ["string", "null"],
+          "description": "Name of the customer or account holder the bill is issued to, exactly as written, including titles such as Mr. or Mrs. Do not return the provider's name, a contact person at the provider, or an email address. Return null if not present."
+        },
+        "service_address": {
+          "type": ["string", "null"],
+          "description": "Full address of the customer where the service is supplied, exactly as written. Join the lines with a single space; if a word is broken across two lines, join it back without a space. If the bill shows separate billing and service / installation addresses, return the service / installation address. Do not return the provider's office, registered office or branch address. Return null if not present."
+        },
+        "service_pin_code": {
+          "type": ["string", "null"],
+          "description": "6-digit PIN code from the service address, exactly as written. If more than one 6-digit PIN code appears in the address, return all of them in order, separated by ', '. Return null if no PIN code is shown in the address."
+        },
+        "consumer_numbers": {
+          "type": ["array", "null"],
+          "description": "Every number on the bill that identifies the customer's connection or account, with the label printed next to it, e.g. Consumer No, Cons Id, C#, Connection ID, Account Number, Customer ID, Jio Number, Telephone Number, Service ID. Include each distinct number once. Do not include the customer's mobile or contact phone number unless the bill is for that phone line. Do not include invoice, bill, document, statement, receipt, order, payment or GST numbers. Return null if none are shown.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {"type": "string", "description": "Label exactly as printed next to the number."},
+              "value": {"type": "string", "description": "The number exactly as printed, including any letters or dashes."}
+            },
+            "required": ["label", "value"]
+          }
+        },
+        "bill_date": {
+          "type": ["string", "null"],
+          "description": "Date the bill, invoice or statement was issued, exactly as written, e.g. '16-Oct-2026', '01/09/2026', '07 Nov,2026'. Look for labels such as Bill Date, Invoice Date, Statement Date or Tax Invoice Date. Do not use the due date, pay-by date, payment date, last payment date, disconnection date, meter reading date, billing cycle date or digital signature date. Do not change the format or add any part that is not shown. Return null if not present."
+        },
+        "billing_period": {
+          "type": ["string", "null"],
+          "description": "Period of service the bill covers, exactly as written, with both start and end dates, e.g. '16-SEP-2026 to 15-OCT-2026'. Use the bill period, usage period, plan period or previous / present reading dates, in that order of preference. Return null if no period is stated."
+        }
+      },
+      "required": ["utility_provider", "utility_type", "service_description", "account_holder_name", "service_address", "service_pin_code", "consumer_numbers", "bill_date", "billing_period"]
+    }
+  }
+}

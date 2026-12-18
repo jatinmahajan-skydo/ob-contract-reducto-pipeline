@@ -1,0 +1,356 @@
+{
+  "instructions": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "document_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "services_agreement",
+            "consulting_agreement",
+            "master_services_agreement",
+            "statement_of_work",
+            "offer_letter",
+            "employment_agreement",
+            "other",
+            null
+          ],
+          "description": "Type of document as titled. Use offer_letter for a letter offering a job or role, even if it calls the person a contractor."
+        },
+        "relationship_as_stated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Words the document uses to describe the exporter's relationship to the buyer, exactly as written, e.g. 'independent contractor', 'Full Time Employee', 'Full Time Contractor', 'Payee'. Return null if not stated."
+        },
+        "exporter_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the exporter, the India-based party providing the services, exactly as written."
+        },
+        "exporter_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address of the exporter exactly as written, from the parties section, signature block or notices section. Join lines with a single space. Do not return a work location (e.g. 'Remote - India' given after LOCATION:) or a country on its own. An address given for the party, even just a village or town name, is fine. Return null if not stated."
+        },
+        "overseas_buyer_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the overseas party that receives the services or pays the exporter, exactly as written, including suffixes such as LLC or Inc."
+        },
+        "overseas_buyer_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address of the overseas buyer exactly as written, from the parties section, signature block or notices section. Join lines with a single space. Return null if not stated."
+        },
+        "overseas_buyer_city": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "City or town in the overseas buyer's address, exactly as written. Return null if the address does not state one. Do not infer it."
+        },
+        "overseas_buyer_state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "State, province, region or county in the overseas buyer's address, exactly as written, e.g. 'TX', 'California', 'Ontario', 'NSW'. Return null if the address does not state one. Do not use the state of incorporation or governing law. Do not infer it."
+        },
+        "overseas_buyer_address_country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Country written in the overseas buyer's address, exactly as written, e.g. 'USA', 'United Kingdom', 'India'. Return null if the address itself does not state a country. Do not use the country of incorporation or governing law. Do not infer it from the city or state."
+        },
+        "overseas_buyer_country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Country of the overseas buyer as stated in its address, incorporation or governing-law clause, as written. Return a country name only; if only a state, province or city is given (e.g. Delaware, California), return null."
+        },
+        "overseas_buyer_place_mentions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Every place outside India that the contract ties to the overseas buyer, each written once and as written: where the buyer is incorporated, registered or organised (e.g. 'a Delaware limited liability company' -> 'Delaware'), its address, the governing law or the courts/venue chosen (e.g. 'laws of the State of Wyoming' -> 'Wyoming'), where the buyer, its team, clients or operations are said to be (e.g. 'US-based clients' -> 'US'), or a data-protection law it follows (e.g. 'UK GDPR' -> 'UK'). Read every page, including signature and certificate pages. Do not include India or places that belong only to the exporter. Do not include currencies (US dollars, USD) or references to statutes, patent or copyright offices (e.g. 17 U.S.C., United States Copyright Act). Return an empty array if there is none."
+        },
+        "overseas_buyer_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "company",
+            "individual",
+            null
+          ],
+          "description": "company if the overseas buyer is a business, individual if it is a person."
+        },
+        "buyer_is_payment_intermediary": {
+          "type": "boolean",
+          "description": "True if the document describes the overseas party as a payment platform, payment settlement entity, employer of record or agent of record that pays on behalf of another client, rather than the client receiving the services. False otherwise."
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Effective, commencement or start date of the agreement exactly as written, e.g. 'June 29, 2026', '06/29/2026', 'November 23rd, 2026'. Do not use a signature date unless the document says the agreement starts on signing and gives no other date."
+        },
+        "contract_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The date of the contract exactly as written: the effective, commencement or start date; if there is none, the date the agreement was made, entered into or issued; if there is none, the date written next to a signature. Return null only if the document shows no such date."
+        },
+        "term_duration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Term or duration of the agreement exactly as written, e.g. 'month to month', 'July 1, 2026 onward', 'until terminated', 'at-will'. Return null if not stated."
+        },
+        "end_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "End or expiry date if explicitly stated, exactly as written. Return null if the agreement has no fixed end date. Do not calculate."
+        },
+        "scope_of_work": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Services or role the exporter will provide, as written, from the services section, statement of work or job function. Keep it to the services themselves, without legal boilerplate. Return null if the document only uses a defined term such as 'Services' or refers to a separate statement of work without describing the work."
+        },
+        "compensation_amount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Main fixed fee, retainer, rate or salary payable to the exporter, exactly as written with its currency symbol or code, e.g. 'USD 1,050', '$670', '50,000 INR'. Do not include bonuses, incentives or variable pay. Return null if no amount is stated."
+        },
+        "compensation_currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Currency of the compensation amount as written, e.g. 'USD', '$', 'INR', '₹'. Return null if no amount is stated."
+        },
+        "compensation_frequency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "How often the main compensation is paid or earned, as written, e.g. 'per month', 'monthly', 'hourly', 'per project'. Return null if not stated."
+        },
+        "payment_terms": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "When and how the exporter is paid, as written, e.g. 'payment due within ten (10) days after receipt of invoice', 'Pay period is on the 15th of each month', 'electronic transfer'. Return null if not stated."
+        },
+        "invoice_cadence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "How often the exporter must invoice the buyer, as written, e.g. 'monthly'. Return null if invoicing is not mentioned."
+        },
+        "draft_or_sample_watermark": {
+          "type": "boolean",
+          "description": "True if the document shows a DRAFT or SAMPLE watermark or label, false if it does not."
+        },
+        "pages_signed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "all_pages",
+            "signature_page_only",
+            null
+          ],
+          "description": "all_pages if signatures or initials appear on every page; signature_page_only if signatures appear only on the signature page or pages."
+        },
+        "e_signature_certificate": {
+          "type": "object",
+          "properties": {
+            "present": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "true if the document includes an electronic-signature certificate, audit trail or signing log from an e-signature platform: for example a page or section listing each signer with email, IP address, device, timestamp, signature hash, envelope or document ID, or headed 'Certificate of Completion', 'Audit trail', 'Audit log', 'Document History', or a footer such as 'Document e-signed by ...'. false if the document has none."
+            },
+            "evidence": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The heading or label that shows it, as written, without names, emails or addresses (e.g. 'Audit trail', 'Signature Hash', 'Certificate of Completion'). Return null if present is false."
+            }
+          },
+          "required": [
+            "present",
+            "evidence"
+          ]
+        },
+        "exporter_signature_block": {
+          "type": "object",
+          "properties": {
+            "signatory_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Printed name of the person signing for the exporter. Return null if blank."
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Title, role or capacity of the signatory as written. Return null if blank."
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date written in or next to this signature block, exactly as written. Return null if blank; do not use the effective date or any other date."
+            },
+            "signature_present": {
+              "type": "boolean",
+              "description": "True if any signature is present in this block, false if the signature line is empty."
+            },
+            "signature_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "handwritten",
+                "typed_name",
+                "pasted_image",
+                "electronic_platform",
+                null
+              ],
+              "description": "handwritten: drawn ink signature. typed_name: the name typed, including in a script font or as /s/. pasted_image: a photo or scan of a signature placed on the page. electronic_platform: signed through a platform such as DocuSign, Adobe Sign or Rise, with a certificate or audit trail. null if no signature."
+            }
+          },
+          "required": [
+            "signatory_name",
+            "title",
+            "date",
+            "signature_present",
+            "signature_type"
+          ],
+          "description": "Signature block of the exporter."
+        },
+        "buyer_signature_block": {
+          "type": "object",
+          "properties": {
+            "signatory_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Printed name of the person signing for the overseas buyer. Return null if blank."
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Title, role or capacity of the signatory as written, e.g. 'Head of Marketing', 'Authorized representative'. Return null if blank."
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date written in or next to this signature block, exactly as written. Return null if blank; do not use the effective date or any other date."
+            },
+            "signature_present": {
+              "type": "boolean",
+              "description": "True if any signature is present in this block, false if the signature line is empty."
+            },
+            "signature_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "handwritten",
+                "typed_name",
+                "pasted_image",
+                "electronic_platform",
+                null
+              ],
+              "description": "handwritten: drawn ink signature. typed_name: the name typed, including in a script font or as /s/. pasted_image: a photo or scan of a signature placed on the page. electronic_platform: signed through a platform such as DocuSign, Adobe Sign or Rise, with a certificate or audit trail. null if no signature."
+            }
+          },
+          "required": [
+            "signatory_name",
+            "title",
+            "date",
+            "signature_present",
+            "signature_type"
+          ],
+          "description": "Signature block of the overseas buyer."
+        }
+      },
+      "required": [
+        "document_type",
+        "relationship_as_stated",
+        "exporter_name",
+        "exporter_address",
+        "overseas_buyer_name",
+        "overseas_buyer_address",
+        "overseas_buyer_city",
+        "overseas_buyer_state",
+        "overseas_buyer_address_country",
+        "overseas_buyer_country",
+        "overseas_buyer_place_mentions",
+        "overseas_buyer_type",
+        "buyer_is_payment_intermediary",
+        "effective_date",
+        "contract_date",
+        "term_duration",
+        "end_date",
+        "scope_of_work",
+        "compensation_amount",
+        "compensation_currency",
+        "compensation_frequency",
+        "payment_terms",
+        "invoice_cadence",
+        "draft_or_sample_watermark",
+        "pages_signed",
+        "e_signature_certificate",
+        "exporter_signature_block",
+        "buyer_signature_block"
+      ]
+    },
+    "system_prompt": "This document is submitted as a contract between an exporter and an overseas buyer. It may be a services, consulting or master services agreement, a statement of work, an offer letter or an employment agreement. The exporter is the party based in India who provides the services and receives payment; it may be called Service Provider, Consultant, Contractor, Payee, Freelancer, Employee or Candidate. The overseas buyer is the party based outside India that receives the services or makes the payment; it may be called Client, Company, Customer, Payer, Employer or Buyer. If the address written for that party is in India, still return it exactly as written; do not replace it or leave it out. Read every page, including exhibits, statements of work and signature pages. Extract each field exactly as written. If a field is not present or not readable, return null. Always return every field in the schema. Do not infer, calculate, convert or guess any value."
+  }
+}
