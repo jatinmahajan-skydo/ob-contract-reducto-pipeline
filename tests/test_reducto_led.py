@@ -51,3 +51,10 @@ def test_e_signature_needs_proof_only_when_claimed():
     assert "CON-19" in RL.verdict(RL.evaluate(claimed, SK))["held_by"]
     claimed["e_signature"]["signing_record"] = True
     assert RL.verdict(RL.evaluate(claimed, SK))["verdict"] == "PASS"
+
+
+def test_word_file_is_held_but_pdf_and_images_are_not():
+    # CON-FILE (ops, 21 Dec 2026): Word and other editable files are held; PDFs and images are accepted.
+    assert "CON-FILE" in RL.verdict(RL.evaluate(GOOD, SK, "contract.docx"))["held_by"]
+    for name in ("contract.pdf", "contract.PDF", "scan.jpg", "photo.png"):
+        assert RL.evaluate(GOOD, SK, name)["CON-FILE"]["outcome"] == "pass"

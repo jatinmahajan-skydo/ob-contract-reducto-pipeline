@@ -52,7 +52,10 @@ RULES = [
     ("CON-27", "Work fits the declared business activity", False),
     ("CON-28", "Buyer exists in a company registry", False),
     ("CON-SIG", "Both parties have signed", True),   # added by ops 18 Dec 2026, see rules/CHANGELOG.md
+    ("CON-FILE", "File is a PDF or an image, not a Word or other editable file", True),  # added by ops 21 Dec 2026
 ]
+# CON-FILE: ops accept PDFs and images (scans, photos); Word and other editable files are held.
+ACCEPTED_FILE_TYPES = {".pdf", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".heic", ".webp"}
 REQUIRED = {r for r, _, m in RULES if m}
 WHAT = {r: w for r, w, _ in RULES}
 
@@ -197,6 +200,13 @@ def evaluate(values: dict, sk, path=None) -> dict:
     else:
         put("CON-27", _ynu(bm.get("answer")), bm.get("reason") or "")
     put("CON-28", "not_evaluable", "not built: needs a company registry lookup")
+    if path is None:
+        put("CON-FILE", "not_evaluable", "not applicable: no file given")
+    else:
+        ext = Path(str(path)).suffix.lower()
+        ok = ext in ACCEPTED_FILE_TYPES
+        put("CON-FILE", "pass" if ok else "fail",
+            f"{ext or 'no extension'} file accepted" if ok else f"{ext or 'no extension'} file: only PDFs and images are accepted")
     return res
 
 

@@ -5,7 +5,7 @@ Checks an exporter's contract with an overseas buyer for Skydo onboarding. Reduc
 ```
 contract file ─► ingest (fingerprint) ─► build prompt (v3 template + Skydo data) ─► Reducto extract (reads + judges)
                                                                                          │ answers + reasons
-                                       verdict: approve / send to a person ◄─ 27 checks ◄┘
+                                       verdict: approve / send to a person ◄─ 28 checks ◄┘
                                        (PDF digital-signature object read from the file: e-signature check only)
 ```
 
@@ -71,17 +71,20 @@ A required check that fails or is unclear sends the contract to a person. Option
 | CON-19 E-signature proof | only if the contract says it was e-signed or shows platform marks: a PDF digital signature, an e-sign certificate / audit trail, or each signer's name with signing time and email or IP |
 | CON-20 No DRAFT / SAMPLE | no such marking |
 | CON-24 Buyer outside India | a place outside India tied to the buyer by its address, registration, governing law or courts, where its team or clients are, or a data-protection law it follows. Never from email/web domains, currencies, IP or statute clauses, or places that are part of the work |
+| CON-FILE PDF or image | the file is a PDF or an image; a Word or other editable file is held (checked from the file name, no Reducto call) |
 | CON-25 Exporter matches Skydo | the exporter name or the exporter's signatory / "Represented by" name matches a name on record (word order, missing middle name or initial, small spelling differences, shortened first name, trade name with a matching signatory all count) |
 
 **Optional (warning only)**: term or end date (CON-05), payment currency, amount, frequency, terms and invoice frequency (CON-07–11), exporter signature block (CON-13), buyer signature block complete (CON-14), exporter address present (CON-15), scope is specific (CON-17), every page signed (CON-21), PDF not created just before upload (CON-22, needs upload time), contract in force on the review date (CON-23), exporter address matches Skydo (CON-26), work fits declared business (CON-27), buyer in a company registry (CON-28, not built).
 
-## Results so far (prompt v3, 100 labelled contracts, 18 Dec 2026)
+## Results so far (prompt v3, 100 labelled contracts, 21 Dec 2026)
 
-- 39 of 50 contracts the analysts accepted were approved automatically; the other 11 each miss something a required check asks for.
-- 43 of 50 contracts the analysts rejected were caught. The rest were rejected for reasons no rule covers (e.g. "not a real contract").
+Labels as corrected by ops on 21 Dec (two contracts moved from bad to good): 52 good, 48 bad.
+
+- 41 of 52 good contracts were approved automatically; the other 11 each miss something a required check asks for.
+- 44 of 48 bad contracts were caught. Ops checked the 4 that pass and confirmed they meet the rules (they were rejected for reasons no rule covers, e.g. "not a real contract").
 - Two runs gave the same answer on every check.
 
-Known open points: a contract that only says "services as defined in Schedule 1" (schedule not attached) is sometimes accepted as a scope; "governed by the laws of India" can be given as the reason a buyer with no address is held.
+Known open points: a contract that only says "services as defined in Schedule 1" (schedule not attached) is sometimes accepted as a scope; whether a one-word signatory name (e.g. 'Ramesh' for 'Rameshwaran') counts as a match varies between prompt versions.
 
 ## Code
 
