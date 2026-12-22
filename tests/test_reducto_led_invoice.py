@@ -108,10 +108,26 @@ def test_toptal_notice_is_exempt_from_address_and_buyer_rules():
     assert verdict["verdict"] == "PASS", verdict
     assert res["INV-02"]["outcome"] == "not_evaluable" and res["INV-03"]["outcome"] == "pass" and res["INV-04"]["outcome"] == "pass"
     # the name must still match
-    res, verdict = run({**v, "exporter_name_match": {"answer": "no", "matched_on": None, "reason": ""}})
+    res, verdict = run({**v, "exporter_name": "Someone Else", "exporter_name_match": {"answer": "no", "matched_on": None, "reason": ""}})
     assert "INV-09" in verdict["held_by"]
 
 
 def test_vague_service_is_held_and_word_file_is_held():
     assert "INV-11" in run(with_(service_matches_business={"answer": "unclear", "reason": ""}))[1]["held_by"]
     assert "INV-FILE" in run(GOOD, path="x.docx")[1]["held_by"]
+
+
+def test_safety_net_same_name_words_in_other_order_pass():
+    v = with_(exporter_name="Mehta Rohan", exporter_name_match={"answer": "no", "matched_on": None, "reason": "no match"})
+    res, vd = run(v)
+    assert res["INV-09"]["outcome"] == "pass" and vd["verdict"] == "PASS"
+    v = with_(exporter_name="Someone Else", exporter_name_match={"answer": "no", "matched_on": None, "reason": "no match"})
+    assert run(v)[0]["INV-09"]["outcome"] == "fail"
+
+
+def test_safety_net_self_billing_counts_as_invoice():
+    v = with_(is_export_invoice={"document_kind": "invoice_issued_to_exporter", "answer": "no",
+                                 "reason": "Invoice issued by the customer (self-billing) to the supplier."})
+    assert run(v)[0]["INV-DOC"]["outcome"] == "pass"
+    v = with_(is_export_invoice={"document_kind": "invoice_issued_to_exporter", "answer": "no", "reason": "Platform fee invoice."})
+    assert run(v)[0]["INV-DOC"]["outcome"] == "fail"

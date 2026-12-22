@@ -67,6 +67,21 @@ def _has(hay: str, needle: str) -> bool:
     return bool(needle) and re.search(r"(?<![a-z0-9])" + re.escape(needle) + r"(?![a-z0-9])", re.sub(r"\s+", " ", hay)) is not None
 
 
+_NAME_SKIP = {"mr", "mrs", "ms", "shri", "smt", "dr", "m s", "pvt", "private", "ltd", "limited", "llp", "inc", "llc", "co", "corp"}
+
+
+def _name_words(n) -> frozenset:
+    return frozenset(w for w in re.findall(r"[a-z]+", str(n or "").lower()) if w not in _NAME_SKIP)
+
+
+def same_name_words(name, names_on_record) -> bool:
+    """Safety net for INV-09 (22 Dec 2026): the exporter name on the invoice has exactly the same words as a name on
+    record, in any order (e.g. 'Deepika Mani' and 'MANI DEEPIKA'). The prompt already counts this as a match; Reducto
+    sometimes answers otherwise."""
+    w = _name_words(name)
+    return bool(w) and any(w == _name_words(n) for n in names_on_record)
+
+
 def place_match(place: dict, skydo_address: str | None) -> tuple[str, str]:
     """('pass' | 'fail' | 'needs_review', reason). Any one of PIN, city or state matching passes."""
     pl = place or {}
@@ -176,8 +191,11 @@ def evaluate(values: dict, sk, path=None, reference_date: date | None = None, ma
         put("INV-09", "not_evaluable", "no name on file in Skydo to compare with")
     else:
         lab = {"issuer_name": "the issuer's name", "signatory_or_stamp": "the signature or stamp", "payee_account_name": "the payee account name"}
-        put("INV-09", _ynu(nm.get("answer")),
-            (f"matched on {lab.get(nm.get('matched_on'), 'a name')}: " if nm.get("answer") == "yes" else "") + (nm.get("reason") or ""))
+        if nm.get("answer") != "yes" and same_name_words(v.get("exporter_name"), _names_on_record(sk)):
+            put("INV-09", "pass", "the exporter name on the invoice has the same words as a name on record, in another order (code check)")
+        else:
+            put("INV-09", _ynu(nm.get("answer")),
+                (f"matched on {lab.get(nm.get('matched_on'), 'a name')}: " if nm.get("answer") == "yes" else "") + (nm.get("reason") or ""))
 
     if not (sk and sk.communication_address) or not re.sub(r"\b(india|x)\b", "", _norm(sk.communication_address)).strip():
         put("INV-10", "not_evaluable", "not applicable: the Skydo address on file is empty or only 'India', so there is nothing to compare")
@@ -199,6 +217,11 @@ def evaluate(values: dict, sk, path=None, reference_date: date | None = None, ma
     else:
         # accepted kinds (ops 21 Dec 2026): an invoice (incl. platform, paid, self-billing), a platform notice of payment, a FIRC
         kind = di.get("document_kind")
+        # Safety net (22 Dec 2026): a self-billing invoice (issued by the customer, the exporter as supplier) is accepted;
+        # Reducto sometimes files it as an invoice issued to the exporter while saying in its reason that it is self-billing.
+        if kind == "invoice_issued_to_exporter" and re.search(r"self[- ]?bill", str(di.get("reason") or ""), re.I):
+            kind = "invoice"
+            di = {**di, "reason": (di.get("reason") or "") + " Self-billing invoices are accepted (code check)."}
         out = ("needs_review" if di.get("answer") == "unclear" or not kind
                else "pass" if kind in ("invoice", "platform_payment_notice", "firc") else "fail")
         put("INV-DOC", out,

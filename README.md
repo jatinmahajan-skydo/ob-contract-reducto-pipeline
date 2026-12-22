@@ -116,8 +116,10 @@ held for a person. See `rules/CHANGELOG.md`.
 
 Results on 100 labelled invoices (50 good, 50 bad), one run:
 
-- 23 of 50 good invoices approved automatically. Of the 27 held, ops confirmed 25 are correctly held under the rules
-  (mostly no exporter or buyer address, a vague service line, or a date outside the window); 2 were Reducto misreads.
+- 25 of 50 good invoices approved automatically. Ops confirmed all 25 held are correctly held under the rules
+  (mostly no exporter or buyer address, a vague service line, or a date outside the window).
+- Two safety nets in code (22 Dec): an exporter name with the same words as a name on record in any order matches
+  (INV-09), and an invoice Reducto calls self-billing is accepted (INV-DOC). They cover two Reducto misreads.
 - 47 of 50 bad invoices caught. Ops confirmed the 3 that pass meet the rules.
 
 ## Code
