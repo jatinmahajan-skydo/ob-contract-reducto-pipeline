@@ -1,6 +1,6 @@
-# OB contract verification: Reducto-led pipeline
+# OB contract and invoice verification: Reducto-led pipeline
 
-Checks an exporter's contract with an overseas buyer for Skydo onboarding. Reducto reads the whole contract **and** makes every rule's judgement in one call; code only fills in the exporter's Skydo data before the call and turns the answers into check results after it.
+Checks an exporter's contract (and, since 22 Dec 2026, invoice) with an overseas buyer for Skydo onboarding. Reducto reads the whole contract **and** makes every rule's judgement in one call; code only fills in the exporter's Skydo data before the call and turns the answers into check results after it.
 
 ```
 contract file ─► ingest (fingerprint) ─► build prompt (v3 template + Skydo data) ─► Reducto extract (reads + judges)
@@ -86,6 +86,40 @@ Labels as corrected by ops on 21 Dec (two contracts moved from bad to good): 52 
 
 Known open points: a contract that only says "services as defined in Schedule 1" (schedule not attached) is sometimes accepted as a scope; whether a one-word signatory name (e.g. 'Ramesh' for 'Rameshwaran') counts as a match varies between prompt versions.
 
+## Invoices (prompt v3, 21-22 Dec 2026)
+
+The same approach for invoices: one Reducto call per invoice reads it and judges every rule
+(`src/ob_pipeline/reducto_led_invoice.py`, prompt `schemas/invoice_reducto_led.json`). Two checks are computed in code
+from what Reducto reads: the invoice date window (INV-08) and the lookup of the exporter's PIN, city and state in the
+Skydo address (INV-10).
+
+| Check | What | Required |
+|---|---|---|
+| INV-01 | Exporter name on the invoice | yes |
+| INV-02 | Exporter address: a city, state or PIN is enough | yes |
+| INV-03 | Overseas buyer name | yes |
+| INV-04 | Buyer place (city, state or country) showing the buyer is outside India | yes |
+| INV-05 | Invoice date on the invoice | yes |
+| INV-06 | Description of the services or goods | yes |
+| INV-07 | Signed or stamped | no |
+| INV-08 | Dated from the 1st of the month 3 months before upload, not after upload | yes |
+| INV-09 | Exporter name matches Skydo (issuer, signatory or payee account name) | yes |
+| INV-10 | Exporter PIN, city or state (any one) matches the Skydo address | yes |
+| INV-11 | Services fit the declared business activity | yes |
+| INV-DOC | Document is an invoice (incl. platform invoices, paid and self-billing invoices, platform notices of payment, FIRCs) | yes |
+| INV-FILE | PDF or image, not a Word or other editable file | yes |
+
+Ops decisions (21-22 Dec): a FIRC is always accepted (only the beneficiary name and file type are checked); Toptal and
+Deel documents are exempt from the exporter-address rules and the platform counts as the buyer; transaction reports,
+payment screenshots, proformas and quotes are not invoices; a generic service label ('Professional fees', a month) is
+held for a person. See `rules/CHANGELOG.md`.
+
+Results on 100 labelled invoices (50 good, 50 bad), one run:
+
+- 23 of 50 good invoices approved automatically. Of the 27 held, ops confirmed 25 are correctly held under the rules
+  (mostly no exporter or buyer address, a vague service line, or a date outside the window); 2 were Reducto misreads.
+- 47 of 50 bad invoices caught. Ops confirmed the 3 that pass meet the rules.
+
 ## Code
 
 | Path | What |
@@ -95,6 +129,8 @@ Known open points: a contract that only says "services as defined in Schedule 1"
 | `src/ob_pipeline/skydo_data.py`, `mb_client.py` | Skydo data from Metabase (read-only, rate limited) |
 | `src/ob_pipeline/resolvers.py` | PDF file properties (digital-signature object, creation date) |
 | `scripts/check_contract.py`, `scripts/run_reducto_led.py` | run one contract / backtest |
-| `schemas/contract_reducto_led.json` | the prompt (v3) |
+| `schemas/contract_reducto_led.json` | the contract prompt (v3) |
+| `src/ob_pipeline/reducto_led_invoice.py`, `schemas/invoice_reducto_led.json` | the invoice pipeline and prompt (v3) |
+| `rules/CHANGELOG.md` | ops decisions for the Reducto-led tests |
 
 The package also holds the earlier rule-based pipeline (`rules_engine.py`, `comparators.py`, `rules/*.yaml`, `python -m ob_pipeline run …`), kept for comparison. Its rules are generated from internal workbooks that are not in this repo.

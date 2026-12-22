@@ -1,0 +1,374 @@
+{
+  "instructions": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "exporter_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the EXPORTER (the issuer) exactly as written, from the letterhead, sender block or From / Seller / Payee block. NEVER from the Bill To block. On a FIRC or remittance advice, the exporter is the beneficiary (the account credited), not the bank. Return null if the issuer is not named."
+        },
+        "exporter_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address of the EXPORTER exactly as written, from the issuer's own block. Join lines with a single space. A partial address counts: return whatever is written even if it is only a city, a state or a PIN code (e.g. 'Pune, Maharashtra', '560083'). Do not return a country on its own, an email or a phone number, or the address of a bank. Return null if the issuer's block shows no city, state or PIN code."
+        },
+        "overseas_buyer_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the OVERSEAS BUYER exactly as written, ONLY from the Bill To / Invoice To / Sold To / Customer / Client block. NEVER from line items or descriptions, NEVER from an email address or domain. If that block has only an email, or nothing, return null. A person's name in that block counts."
+        },
+        "overseas_buyer_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address of the OVERSEAS BUYER exactly as written, ONLY from the Bill To / Invoice To / Sold To / Customer / Client / Consignee block. Join lines with a single space. A partial address counts: return whatever place is written, even only a city, a state or a country (e.g. 'London', 'Texas, USA', 'United Arab Emirates'). If that place is in India, still return it exactly as written. Never return an email or a website. Return null if that block names no place."
+        },
+        "invoice_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Invoice number exactly as written. Null if none."
+        },
+        "invoice_date_as_printed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The ISSUE date of the invoice exactly as printed: labelled Invoice Date, Date of Issue, Issue Date, Dated, Date or Billing Date, or a bare date beside the invoice number. NEVER a due date, a service or billing period, a date inside line items, a payment or bank date, or a date next to a signature. Null if no issue date is printed."
+        },
+        "invoice_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The same issue date as YYYY-MM-DD. If it is numeric and could be read day-month or month-day: take the only possible reading if one is impossible (a number above 12); otherwise use the order of another unambiguous date on the same invoice (e.g. the due date), checking the issue date is not after its due date; otherwise take day-month. Two-digit years are 20YY. Null if no issue date is printed."
+        },
+        "invoice_date_ambiguous": {
+          "type": "boolean",
+          "description": "True if the printed issue date is numeric, both day and month are 12 or less, and no other date on the invoice settles the order. False otherwise."
+        },
+        "due_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Due date exactly as written. Null if none."
+        },
+        "service_description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What was sold, as written in the line items or description of services or goods. If the line item is only generic (e.g. 'Fixed contract', 'Invoice for work between dates') and a Scope, Duties or Role Description section exists, copy that instead. With more than 5 line items, copy the 3-4 most representative. Null if nothing describes what was sold."
+        },
+        "total_amount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Total amount due, exactly as written with its currency. Null if none."
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Currency of the total as written, e.g. 'USD', '$', 'EUR'. Null if none."
+        },
+        "signature": {
+          "type": "object",
+          "description": "Signature or stamp of the EXPORTER on the invoice.",
+          "properties": {
+            "present": {
+              "type": "boolean",
+              "description": "True if the invoice carries a signature (handwritten, drawn, a name in a handwriting or script font standing alone after the totals, or a digital-signature stamp) or a company stamp or seal of the exporter. A caption such as 'Authorised Signatory' is NOT needed, and a caption with an empty space above it is NOT a signature. False otherwise."
+            },
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "handwritten",
+                "script_font_name",
+                "stamp_or_seal",
+                "digital_signature",
+                null
+              ],
+              "description": "What the signature is. Null if none."
+            }
+          },
+          "required": [
+            "present",
+            "kind"
+          ]
+        },
+        "markings": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "draft",
+            "sample",
+            "proforma",
+            "quotation_or_estimate",
+            "none",
+            null
+          ],
+          "description": "If the document is titled or marked DRAFT, SAMPLE, PROFORMA / PRO FORMA, QUOTATION, QUOTE or ESTIMATE anywhere, return that marking; otherwise 'none'."
+        },
+        "issuing_platform": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "toptal",
+            "deel",
+            "other_platform",
+            "none",
+            null
+          ],
+          "description": "The freelancing or payroll platform that generated this document, from its letterhead, logo, header or footer (e.g. 'Toptal, LLC', 'Deel, Inc.'): toptal, deel, other_platform (e.g. Upwork, Rise, Payoneer), or none if the exporter made the document itself. Do not answer toptal or deel because the platform is only mentioned in a line item or the payment details."
+        },
+        "is_export_invoice": {
+          "type": "object",
+          "description": "Is this document an invoice raised by the exporter on its buyer?",
+          "properties": {
+            "document_kind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "invoice",
+                "platform_payment_notice",
+                "firc",
+                "proforma_or_quotation",
+                "receipt_or_payment_proof",
+                "contract_or_agreement",
+                "platform_or_bank_screenshot",
+                "transaction_report",
+                "invoice_issued_to_exporter",
+                "other",
+                null
+              ],
+              "description": "invoice: a bill for goods or services in which the EXPORTER is the supplier being paid and the buyer is billed. This includes: an invoice generated by a freelancing, payroll or payments platform (e.g. Deel, Toptal, Upwork, Rise) naming the exporter as the one paid; an invoice marked Paid, Settled or 'receivable', or whose footer calls it a receipt, as long as it shows the exporter, the buyer and what was billed; a self-billing invoice issued by the customer in which the exporter is the supplier. platform_payment_notice: a 'Notice of Payment' or similar notice from a freelancing platform (e.g. Toptal) telling the exporter it has been paid for its work. firc: a bank's Foreign Inward Remittance Certificate or advice (FIRC, FIRA, e-FIRA, inward remittance certificate) for money received by the exporter. proforma_or_quotation: a proforma, quote or estimate. receipt_or_payment_proof: any other receipt, payment confirmation or bank statement. contract_or_agreement: a contract, offer letter or statement of work. platform_or_bank_screenshot: a screenshot of an app or web page (dashboard, PayPal or bank transaction details), not an invoice document. transaction_report: a report or list of several payments or transactions (e.g. a Deel transactions report, an earnings statement). invoice_issued_to_exporter: an invoice in which the exporter is the one BILLED (e.g. a platform fee invoice, a purchase invoice). other: anything else."
+            },
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Is this document acceptable as the export invoice? Answer 'yes' if document_kind is invoice, platform_payment_notice or firc. Answer 'no' for any other document_kind. Answer 'unclear' if the document is unreadable, cut off, or you cannot tell who is paying whom."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence on what the document is."
+            }
+          },
+          "required": [
+            "document_kind",
+            "answer",
+            "reason"
+          ]
+        },
+        "buyer_location": {
+          "type": "object",
+          "description": "INV-04: where the OVERSEAS BUYER is.",
+          "properties": {
+            "in_india": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Is the OVERSEAS BUYER located in India? Decide ONLY from the buyer's own Bill To / Invoice To / Sold To / Customer / Client block: its address, city, state or country, or a tax ID printed in that block (e.g. a GSTIN means India, an EIN, VAT or ABN number means abroad). A city alone is enough when it leaves no doubt about the country (e.g. 'London', 'Dubai', 'Toronto'); a state alone is enough when it belongs to one country (e.g. 'Texas', 'Ontario'); a country alone is enough. NEVER use the exporter's address, the currency, bank details, an email or website ending (e.g. '.au', '.co.uk'), phone codes, or places in the line items. Answer 'yes' if that block places the buyer in India. Answer 'no' if it names a place outside India. Answer 'unclear' if it names no place, or a place that could be in more than one country (e.g. 'Hyderabad' alone, 'Georgia' alone)."
+            },
+            "country": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The buyer's country as a 2-letter ISO code (e.g. US, GB, AE), from the buyer's block. If only a US state is named, return US. Null if no place is named for the buyer."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence on what you saw, without copying the address."
+            }
+          },
+          "required": [
+            "in_india",
+            "country",
+            "reason"
+          ]
+        },
+        "exporter_name_match": {
+          "type": "object",
+          "description": "INV-09: is the exporter the person or business on record?",
+          "properties": {
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Is the EXPORTER the same person or business as one of these names on record: {{KNOWN_NAMES}}? Compare these names from the invoice, separately: (1) the issuer's name (letterhead, sender, From, Seller or Payee block); (2) the name of the person who signs, or the name in the exporter's signature or stamp; (3) the account-holder or beneficiary NAME in the exporter's own payment details (the account the buyer must pay into; the name only, not the bank). If ANY of them matches a name on record, the answer is 'yes': a trade or studio name that does not match is fine when one of the others matches. NEVER use a name from the Bill To / buyer block or from line items. Matching is case-insensitive. Ignore titles (Mr, Mrs, Ms, Shri, Smt, Dr, M/s), company words (Pvt, Private, Ltd, Limited, LLP, Inc, LLC, Co, Corp) and punctuation. Answer 'yes' if, after that, a name matches a name on record: the same words in any order; a middle name or surname missing or given as an initial; a small spelling difference (e.g. Datta / Dutta); a shortened first name (e.g. 'Ram Shah' for 'Ramkumar Mohan Shah', or 'Ramesh' alone for 'Rameshwaran' or 'Rameshwaran S', when the shortened word is clearly the start of the first name on record and at least 4 letters). Answer 'no' if the exporter on the invoice is clearly a different person or business and none of (1)-(3) matches. Answer 'unclear' if no exporter name is written in any of (1)-(3), only some words match, or the name is in a non-Latin script."
+            },
+            "matched_on": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "issuer_name",
+                "signatory_or_stamp",
+                "payee_account_name",
+                null
+              ],
+              "description": "Which name on the invoice matched. Null if none."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence on how they match or differ, without copying the names."
+            }
+          },
+          "required": [
+            "answer",
+            "matched_on",
+            "reason"
+          ]
+        },
+        "exporter_place": {
+          "type": "object",
+          "description": "INV-02 / INV-10: the parts of the EXPORTER's address, read ONLY from the exporter's own block (letterhead, sender, From, Seller or Payee block). NEVER from the Bill To / buyer block, NEVER from bank, wire, beneficiary or payment details (including a payee address printed with the bank details), NEVER from the footer of a platform such as Toptal, Deel or Upwork.",
+          "properties": {
+            "pin_code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The exporter's 6-digit Indian PIN code exactly as written in that block. Null if none."
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The exporter's city, town or district exactly as written in that block (e.g. 'Bengaluru', 'Guwahati', 'North Goa'). Null if none. Do not infer it from the PIN code."
+            },
+            "state": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The exporter's Indian state or union territory exactly as written in that block (e.g. 'Assam', 'Uttar Pradesh', 'UP'). Null if none is written. Do not infer it here."
+            },
+            "state_of_city": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The Indian state or union territory that the city or district in 'city' is in, from your own knowledge (e.g. 'Tamil Nadu' for Chennai, 'Karnataka' for Bengaluru, 'Assam' for Guwahati), even when the invoice does not write the state. Null if 'city' is null, or the city is not clearly one place in India."
+            }
+          },
+          "required": [
+            "pin_code",
+            "city",
+            "state",
+            "state_of_city"
+          ]
+        },
+        "service_matches_business": {
+          "type": "object",
+          "description": "INV-11: does what was sold fit the declared business?",
+          "properties": {
+            "answer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "yes",
+                "no",
+                "unclear",
+                null
+              ],
+              "description": "Is what this invoice bills for consistent with the exporter's declared business activity on record: \"{{BUSINESS_DESCRIPTION}}\"? The invoice does not need to repeat those words; answer 'yes' if the goods or services plausibly fall under that activity (e.g. 'backend API development' fits 'software development services'; a payout from a proprietary trading firm fits 'financial services to proprietary trading firms'). Judge the kind of work broadly, not the exact wording: tasks that are part of delivering that kind of work count, e.g. customer implementation, configuration, data imports, support and defect fixing of software fit 'software solutions' or 'software development'. Answer 'no' if they are clearly a different kind of work or goods. Answer 'unclear' if the invoice does not say what was sold beyond a generic label (e.g. only 'Professional fees', 'Professional services', 'Work completed in June', a month name), or the declared activity on record is missing."
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "One short sentence."
+            }
+          },
+          "required": [
+            "answer",
+            "reason"
+          ]
+        }
+      },
+      "required": [
+        "exporter_name",
+        "exporter_address",
+        "overseas_buyer_name",
+        "overseas_buyer_address",
+        "invoice_number",
+        "invoice_date_as_printed",
+        "invoice_date",
+        "invoice_date_ambiguous",
+        "due_date",
+        "service_description",
+        "total_amount",
+        "currency",
+        "signature",
+        "markings",
+        "issuing_platform",
+        "is_export_invoice",
+        "buyer_location",
+        "exporter_name_match",
+        "exporter_place",
+        "service_matches_business"
+      ]
+    },
+    "system_prompt": "This document is submitted as an export invoice raised by an Indian exporter on an overseas buyer for goods or services. It may not actually be one: it may be a proforma invoice, a quotation, a receipt, a contract, a screenshot of a freelancing platform or bank app, or an invoice issued TO the exporter by someone else. The EXPORTER is the party based in India that ISSUES the invoice and is paid: its details are in the letterhead or top sender block, or under From, Bill From, Seller, Supplier, Service Provider, Consultant, Contractor, Payee, Biller, Remit To or Pay To. The OVERSEAS BUYER is the party being billed: its details are ONLY in the Bill To, Invoice To, Billed To, Sold To, Customer, Client or Consignee block. These are two different parties: never let a value from one block fill a field of the other, and never take either party from bank, wire or beneficiary-bank details (except where a field says so), from line items, or from a tax authority. Read every page, including later pages with signatures, stamps or terms. There are two kinds of fields. Reading fields: copy the value exactly as written; return null if it is not present or not readable; never infer, calculate or guess, and never derive a name from an email address or website. Judgement fields (answers 'yes', 'no' or 'unclear'): follow the criteria in the field's description exactly, using only what the document shows and the reference data given in the description. Answer 'unclear' whenever the document does not let you decide with confidence; never guess 'yes' or 'no'. Each judgement has a reason field: write one short sentence on what you saw, without copying personal names, emails, phone numbers or addresses. Always return every field in the schema."
+  },
+  "note": "Reducto-led invoice test, prompt v3 (21 Dec 2026): v2 (ops address rules of 21 Dec) with INV-10 split: Reducto reads the exporter's PIN, city and state from its own block only, and code compares them with Skydo (any one matching is enough). Ops 21 Dec: Toptal and Deel documents exempt from the exporter-address and buyer rules; platform invoices, invoices marked Paid, self-billing invoices, platform notices of payment and FIRCs are accepted; transaction reports and screenshots are not. Placeholders {{KNOWN_NAMES}}, {{SKYDO_ADDRESS}}, {{BUSINESS_DESCRIPTION}} are filled per exporter before the call (src/ob_pipeline/reducto_led_invoice.py)."
+}

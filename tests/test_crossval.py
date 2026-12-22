@@ -68,11 +68,11 @@ def test_pairs_exist_for_contract_skydo_rules(run_fixture):
 
 def test_name_and_address_match_kinds():
     assert N.compare_names("Rajesh Kumar", "Kumar Rajesh").how == "same words, different order"
-    assert N.compare_names("Ananya Datta", "ANANYA DUTTA").how == "one word differs by spelling"
+    assert N.compare_names("Swagata Datta", "SWAGATA DUTTA").how == "one word differs by spelling"
     assert N.compare_names("R Kumar", "Rajesh Kumar").how == "same words, some given as initials"
-    assert N.compare_names("Priya Kulkarni", "PRIYA MAHESH KULKARNI").how == "all words of the shorter name are in the longer name"
-    assert N.compare_names("Ramesh Patel", "Arun Joshi").how == "no match"
-    assert N.compare_names("रमेश कुमार", "Takkar Ma Rana").how == "non-Latin script"
+    assert N.compare_names("Neha Shewte", "NEHA RAKESH SHEWTE").how == "all words of the shorter name are in the longer name"
+    assert N.compare_names("Ramesh Patel", "Alok Jani").how == "no match"
+    assert N.compare_names("टक्कर मा रना", "Takkar Ma Rana").how == "non-Latin script"
     a = "12 Example Soc. Navrangpura Ahmedabad 380009"
     assert N.compare_addresses(a, a).how == "PIN same, locality matches"
     assert N.compare_addresses(a, "Other Heights, Vastrapur, Surat 395007").how == "PIN differs, locality differs"
@@ -104,7 +104,9 @@ def _forbidden(values):
 def _scan(matrix_json: str, forbidden):
     low = matrix_json.casefold()
     vocab = {w for w in re.findall(r"[a-z]{4,}", low)}  # words the matrix itself uses (labels, categories)
-    return sorted(v for v in forbidden if v in low and not (v.isalpha() and v in vocab and len(v.split()) == 1 and v in vocab))
+    # a single word counts only as a whole word (e.g. a surname 'Lari' inside 'clarification' is not a leak)
+    found = lambda v: (re.search(r"(?<![a-z])" + re.escape(v) + r"(?![a-z])", low) is not None) if v.isalpha() else v in low
+    return sorted(v for v in forbidden if found(v) and not (v.isalpha() and v in vocab and len(v.split()) == 1 and v in vocab))
 
 
 def test_matrix_from_fixtures_contains_no_customer_values():
@@ -124,7 +126,7 @@ def test_matrix_from_fixtures_contains_no_customer_values():
 
 
 def test_matrix_scan_detects_a_leak():
-    assert _scan(json.dumps({"x": "Arun Vinod Joshi"}), _forbidden([{"n": "Arun Vinod Joshi"}]))
+    assert _scan(json.dumps({"x": "Alok Sunil Jani"}), _forbidden([{"n": "Alok Sunil Jani"}]))
 
 
 def test_generated_matrix_has_no_local_customer_values():
