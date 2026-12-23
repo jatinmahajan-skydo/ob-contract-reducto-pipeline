@@ -110,6 +110,9 @@ def test_toptal_notice_is_exempt_from_address_and_buyer_rules():
     # the name must still match
     res, verdict = run({**v, "exporter_name": "Someone Else", "exporter_name_match": {"answer": "no", "matched_on": None, "reason": ""}})
     assert "INV-09" in verdict["held_by"]
+    # a generic platform line item is not held on INV-11 (ops 22 Dec 2026)
+    res, verdict = run({**v, "service_matches_business": {"answer": "no", "reason": "generic extra talent payment"}})
+    assert res["INV-11"]["outcome"] == "not_evaluable" and verdict["verdict"] == "PASS", verdict
 
 
 def test_vague_service_is_held_and_word_file_is_held():

@@ -14,7 +14,7 @@ INV-01 to INV-11 with its required flags, as clarified by ops below. Decided by:
 - **INV-08 (date):** from the 1st of the month three months before the upload (case creation) date, e.g. an invoice uploaded in December is accepted from 1 September; not dated after the upload date.
 - **INV-DOC (the document is an invoice):** accepted are invoices incl. platform invoices (Toptal, Deel, Upwork, Rise), invoices marked Paid, self-billing invoices, platform notices of payment, and FIRCs. Transaction reports, payment screenshots, proformas and quotes are not.
 - **FIRC:** always acceptable; only the exporter (beneficiary) name (INV-09) and the file type are checked on it.
-- **Toptal and Deel:** exempt from the exporter-address rules (they never print it), and the platform counts as the overseas buyer. The exporter name must still match.
+- **Toptal and Deel:** exempt from the exporter-address rules (they never print it), and the platform counts as the overseas buyer. The exporter name must still match. From 22 Dec they are also exempt from INV-11, because the platform writes its own generic line items (ops cleared 272697).
 - **INV-11 (service fits the declared business):** judged broadly (tasks that are part of the declared work count); a generic label such as 'Professional fees' or a month name is held for a person.
 - **INV-FILE:** Word and other editable files are held; PDFs and images accepted (as CON-FILE).
 - **INV-07 (signed):** not required, as in the workbook.
@@ -23,6 +23,9 @@ INV-01 to INV-11 with its required flags, as clarified by ops below. Decided by:
 password-protected file counts as caught). The 3 bad invoices approved (217067, 287413 a FIRC, 288073) were confirmed by
 ops to meet the rules. Of the 27 good invoices held, ops confirmed 25 are correctly held under these rules; 174679
 (self-billing) and 230173 (name) were held by Reducto misreads that passed in the previous run.
+
+**After the 22 Dec changes** (two safety nets and the Toptal/Deel INV-11 exemption, re-checked on the saved Reducto
+answers, no new run): 25 of 50 good approved, 46 of 50 bad caught; ops confirmed the 4 bad invoices that pass meet the rules.
 
 ## 2026-12-21 (Reducto-led contract test only; the rule-based pipeline is unchanged)
 

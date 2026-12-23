@@ -256,6 +256,10 @@ def evaluate(values: dict, sk, path=None, reference_date: date | None = None, ma
         for rid in ("INV-03", "INV-04"):
             if res[rid]["outcome"] != "pass":
                 put(rid, "pass", f"{P} document: the platform counts as the overseas buyer (ops 21 Dec 2026)")
+        # Ops 22 Dec 2026 (272697): the platform writes its own generic line items ("extra talent payment"), so the
+        # services-vs-business check is not held on a Toptal or Deel document.
+        if res.get("INV-11", {}).get("outcome") in ("fail", "needs_review"):
+            put("INV-11", "not_evaluable", f"not applicable: {P} writes its own generic line items (ops 22 Dec 2026)")
 
     if path is None:
         put("INV-FILE", "not_evaluable", "not applicable: no file given")

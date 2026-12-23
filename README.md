@@ -110,7 +110,8 @@ Skydo address (INV-10).
 | INV-FILE | PDF or image, not a Word or other editable file | yes |
 
 Ops decisions (21-22 Dec): a FIRC is always accepted (only the beneficiary name and file type are checked); Toptal and
-Deel documents are exempt from the exporter-address rules and the platform counts as the buyer; transaction reports,
+Deel documents are exempt from the exporter-address rules and the services check (INV-11), and the platform counts as
+the buyer; transaction reports,
 payment screenshots, proformas and quotes are not invoices; a generic service label ('Professional fees', a month) is
 held for a person. See `rules/CHANGELOG.md`.
 
@@ -120,7 +121,8 @@ Results on 100 labelled invoices (50 good, 50 bad), one run:
   (mostly no exporter or buyer address, a vague service line, or a date outside the window).
 - Two safety nets in code (22 Dec): an exporter name with the same words as a name on record in any order matches
   (INV-09), and an invoice Reducto calls self-billing is accepted (INV-DOC). They cover two Reducto misreads.
-- 47 of 50 bad invoices caught. Ops confirmed the 3 that pass meet the rules.
+- 46 of 50 bad invoices caught. Ops confirmed the 4 that pass meet the rules (a FIRC, two complete invoices and a
+  Toptal notice of payment).
 
 ## Code
 
