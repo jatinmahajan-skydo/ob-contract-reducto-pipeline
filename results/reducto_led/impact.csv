@@ -1,0 +1,9 @@
+doc_type,group,outcome,count,total,pct,note
+Contracts,Analysts approved,Approved automatically,41,52,79,goes through
+Contracts,Analysts approved,Sent to a person,11,52,21,ops: all 11 holds are right under our rules
+Contracts,Analysts rejected,Sent to a person,44,48,92,caught (incl. 1 password-protected file)
+Contracts,Analysts rejected,Approved automatically,4,48,8,ops: all 4 meet our rules
+Invoices,Analysts approved,Approved automatically,25,50,50,goes through
+Invoices,Analysts approved,Sent to a person,25,50,50,ops: all 25 holds are right under our rules
+Invoices,Analysts rejected,Sent to a person,46,50,92,caught (incl. 1 password-protected file)
+Invoices,Analysts rejected,Approved automatically,4,50,8,ops: all 4 meet our rules (a FIRC, two complete invoices and a Toptal notice)

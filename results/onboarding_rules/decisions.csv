@@ -1,0 +1,14 @@
+doc_type,decision,applies_to
+Contracts,A missing signature from either party rejects the contract,Contracts
+Contracts,"Exporter name not matching Skydo goes to manual review, not rejection",Contracts and invoices
+Contracts,Services not fitting the declared business goes to manual review,Contracts and invoices
+Contracts,PDFs and images are accepted; Word and other editable files are rejected,Contracts and invoices
+Invoices,"Exporter name not matching Skydo goes to manual review, not rejection",Contracts and invoices
+Invoices,Services not fitting the declared business goes to manual review,Contracts and invoices
+Invoices,"The invoice date window stays at three months, in manual review; no separate hard age limit",Invoices
+Invoices,"Toptal and Deel documents skip the address, buyer and services checks; transaction reports are still rejected",Invoices
+Invoices,A FIRC is always accepted in place of an invoice,Invoices
+Invoices,PDFs and images are accepted; Word and other editable files are rejected,Contracts and invoices
+Platform screenshots,"Name not matching Skydo and services not shown go to manual review, not rejection",Platform screenshots
+Platform screenshots,"A screenshot from an unidentified platform goes to manual review; a payment service, email, chat, LinkedIn or Behance page is rejected",Platform screenshots
+Platform screenshots,An edit-profile view counts as the main profile page when every other rule passes,Platform screenshots

@@ -1,0 +1,14 @@
+rule,check,required,in_rulebook,good_held,bad_held,good_only,good_fired,bad_fired,good_n,bad_n
+INV-01,Exporter name on the invoice,Yes,Yes,1,26,0,1,26,50,49
+INV-02,"Exporter address on the invoice (city, state or PIN is enough)",Yes,Yes,12,32,1,12,32,50,49
+INV-03,Overseas buyer name on the invoice,Yes,Yes,3,31,0,3,31,50,49
+INV-04,"Overseas buyer address: a city, state or country outside India",Yes,Yes,7,37,2,7,37,50,49
+INV-05,Invoice date on the invoice,Yes,Yes,3,30,0,3,30,50,49
+INV-06,Description of the services or goods,Yes,Yes,1,23,0,1,23,50,49
+INV-07,Invoice is signed or stamped,No,Yes,—,—,—,37,45,50,49
+INV-08,"Invoice dated from the 1st of the month 3 months before upload, and not after upload",Yes,Yes,7,35,3,7,35,50,49
+INV-09,Exporter name matches Skydo,Yes,Yes,1,33,0,1,33,50,49
+INV-10,"Exporter address matches Skydo (PIN, city or state)",Yes,Yes,11,35,2,11,35,50,49
+INV-11,Services fit the declared business activity,Yes,Yes,7,28,5,7,28,50,49
+INV-DOC,"Document is an invoice issued by the exporter (not a proforma, quote, receipt, contract or screenshot)",Yes,No,2,34,0,2,34,50,49
+INV-FILE,"File is a PDF or an image, not a Word or other editable file",Yes,No,0,0,0,0,0,50,49

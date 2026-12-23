@@ -1,0 +1,29 @@
+rule,check,required,good_held,bad_held,good_fired,bad_fired,good_n,bad_n
+CON-01,Exporter name on the contract,Yes,3,24,3,24,52,47
+CON-02,Buyer name on the contract,Yes,0,21,0,21,52,47
+CON-03,"Buyer address, or a place for the buyer, on the contract",Yes,4,29,4,29,52,47
+CON-04,Contract date on the contract,Yes,1,18,1,18,52,47
+CON-05,Term or end date stated,No,0,0,2,27,52,47
+CON-06,Scope of work described,Yes,1,20,1,20,52,47
+CON-07,Payment currency stated,No,0,0,8,23,52,47
+CON-08,Payment amount stated,No,0,0,7,22,52,47
+CON-09,Payment frequency stated,No,0,0,6,31,52,47
+CON-10,Payment terms stated,No,0,0,2,26,52,47
+CON-11,Invoice frequency stated,No,0,0,16,43,52,47
+CON-13,"Exporter has signed, with printed name",No,0,0,3,33,52,47
+CON-14,"Buyer signature block complete (name, title, date, signature)",No,0,0,33,42,52,47
+CON-15,Exporter address on the contract,No,0,0,18,40,52,47
+CON-17,Scope of work is specific,No,0,0,3,27,52,47
+CON-18,Two different people sign (names and signatures),Yes,4,31,4,31,52,47
+CON-19,E-signature backed by a digital signature or an audit trail,Yes,1,1,1,1,52,47
+CON-20,No DRAFT or SAMPLE marking,Yes,0,1,0,1,52,47
+CON-21,"Every page signed, not only the last",No,0,0,52,46,52,47
+CON-22,PDF not created just before upload,No,0,0,0,0,52,47
+CON-23,Contract in force on the review date,No,0,0,5,30,52,47
+CON-24,Buyer is outside India,Yes,4,32,4,32,52,47
+CON-25,Exporter name matches Skydo,Yes,4,26,4,26,52,47
+CON-26,Exporter address matches Skydo,No,0,0,30,44,52,47
+CON-27,Work fits the declared business activity,No,0,0,2,21,52,47
+CON-28,Buyer exists in a company registry,No,0,0,0,0,52,47
+CON-SIG,Both parties have signed,Yes,4,36,4,36,52,47
+CON-FILE,"File is a PDF or an image, not a Word or other editable file",Yes,0,1,0,1,52,47

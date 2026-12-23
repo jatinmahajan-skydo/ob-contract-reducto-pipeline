@@ -1,0 +1,47 @@
+doc_type,tier,rule,condition,good_rejected,bad_caught
+Contracts,Mandatory,CON-FILE,File is Word or another editable format (PDFs and images are fine),0,1
+Contracts,Mandatory,Unreadable,File is password-protected or cannot be opened,0,1
+Contracts,Mandatory,CON-20,Marked DRAFT or SAMPLE,0,1
+Contracts,Mandatory,CON-SIG,Either party has not signed,4,36
+Contracts,Mandatory,CON-01,Exporter name not on the contract,3,24
+Contracts,Mandatory,CON-02,Buyer name not on the contract,0,21
+Contracts,Mandatory,CON-24,Buyer is clearly in India,0,3
+Contracts,Manual review,CON-03,No buyer address or place on the contract,,
+Contracts,Manual review,CON-24,Unclear where the buyer is,,
+Contracts,Manual review,CON-04,No contract date,,
+Contracts,Manual review,CON-06,No scope of work,,
+Contracts,Manual review,CON-18,Cannot confirm two different people signed,,
+Contracts,Manual review,CON-19,E-signature without a digital certificate or audit trail,,
+Contracts,Manual review,CON-25,Exporter name does not match Skydo (often a brand or proprietor name),,
+Contracts,Ignored,CON-05,Term or end date,,
+Contracts,Ignored,CON-07 to CON-11,"Currency, amount, payment frequency, payment terms and invoice frequency",,
+Contracts,Ignored,"CON-13, CON-14, CON-21",Signature details,,
+Contracts,Ignored,"CON-15, CON-26",Exporter address and its match with Skydo,,
+Contracts,Ignored,CON-17,How specific the scope is,,
+Contracts,Ignored,CON-22,PDF creation date,,
+Contracts,Ignored,CON-23,Contract in force,,
+Contracts,Ignored,CON-27,Work fits the declared business,,
+Contracts,Ignored,CON-28,Buyer in a company registry,,
+Invoices,Mandatory,INV-FILE,"File is Word or another editable format, or cannot be opened",0,1
+Invoices,Mandatory,INV-DOC,"Not an invoice: platform or bank screenshot, transaction report, receipt, proforma, draft or quotation",2,34
+Invoices,Mandatory,INV-01,Exporter name not on the invoice,1,26
+Invoices,Mandatory,INV-03,Buyer name not on the invoice,3,31
+Invoices,Mandatory,INV-04,Buyer is clearly in India,0,2
+Invoices,Manual review,INV-02,"No exporter city, state or PIN",,
+Invoices,Manual review,INV-04,Buyer block names no place,,
+Invoices,Manual review,INV-05,No invoice date,,
+Invoices,Manual review,INV-06,No description of what was sold,,
+Invoices,Manual review,INV-08,"Dated before the 1st of the month three months before upload, or after the upload date",,
+Invoices,Manual review,INV-09,Exporter name does not match Skydo,,
+Invoices,Manual review,INV-10,"Exporter PIN, city and state all differ from the Skydo address",,
+Invoices,Manual review,INV-11,"Services do not fit the declared business, or the line item is too generic to tell",,
+Invoices,Ignored,INV-07,Signed or stamped,,
+Platform screenshots,Mandatory,PS-01,"Clearly not a work platform: payment service or bank (PayPal, Wise, Payoneer), email, chat, invoice, LinkedIn or Behance",5,31
+Platform screenshots,Mandatory,PS-02,"Not the account holder’s main profile page: settings or account menu, a marketplace contract or job page, payments, dashboard",8,40
+Platform screenshots,Mandatory,PS-03,Account holder’s name not shown,3,19
+Platform screenshots,Manual review,PS-01,"Platform cannot be identified (no logo, or a site not known as a work platform)",,
+Platform screenshots,Manual review,PS-04,"Account holder’s name does not match Skydo, or the match is unclear",,
+Platform screenshots,Manual review,PS-05,Services the account holder offers are not shown,,
+Platform screenshots,Manual review,PS-06,Services do not fit the declared business,,
+Platform screenshots,Ignored,PS-07,Signs of editing (never raised on the 100 test screenshots),,
+Platform screenshots,Ignored,Not checked,Profile photo against the VKYC photo,,

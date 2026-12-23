@@ -1,0 +1,19 @@
+doc_type,analyst_group,outcome,count
+Contracts,Analysts approved,Approved automatically,41
+Contracts,Analysts approved,Manual review,7
+Contracts,Analysts approved,Rejected,4
+Contracts,Analysts rejected,Approved automatically,4
+Contracts,Analysts rejected,Manual review,4
+Contracts,Analysts rejected,Rejected,40
+Invoices,Analysts approved,Approved automatically,25
+Invoices,Analysts approved,Manual review,22
+Invoices,Analysts approved,Rejected,3
+Invoices,Analysts rejected,Approved automatically,4
+Invoices,Analysts rejected,Manual review,9
+Invoices,Analysts rejected,Rejected,37
+Platform screenshots,Analysts approved,Approved automatically,39
+Platform screenshots,Analysts approved,Manual review,3
+Platform screenshots,Analysts approved,Rejected,8
+Platform screenshots,Analysts rejected,Approved automatically,5
+Platform screenshots,Analysts rejected,Manual review,3
+Platform screenshots,Analysts rejected,Rejected,42

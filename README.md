@@ -124,6 +124,11 @@ Results on 100 labelled invoices (50 good, 50 bad), one run:
 - 46 of 50 bad invoices caught. Ops confirmed the 4 that pass meet the rules (a FIRC, two complete invoices and a
   Toptal notice of payment).
 
+## Results and dashboards
+
+Aggregate results, the onboarding rule tiers (mandatory, manual review, ignored) and links to both dashboards are in
+[`results/`](results/README.md).
+
 ## Code
 
 | Path | What |
